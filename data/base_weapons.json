@@ -430,5 +430,45 @@
     "game": "MW4",
     "image": "/uploads/1794330462265.png",
     "id": "1794330462343"
+  },
+  {
+    "name": "PATRIOT XMR",
+    "category": "FUZIL DE ASSALTO ",
+    "playstyle": "Longo Alcance",
+    "game": "MW4",
+    "image": "/uploads/1796566935380.png",
+    "id": "1796566935613"
+  },
+  {
+    "name": "M4",
+    "category": "fUZIL DE ASSALTO ",
+    "playstyle": "Meta Absoluto",
+    "game": "MW4",
+    "image": "/uploads/1796567092005.png",
+    "id": "1796566993350"
+  },
+  {
+    "name": "AXION",
+    "category": "Fuzil de assalto ",
+    "playstyle": "Longo Alcance",
+    "game": "MW4",
+    "image": "/uploads/1796567079345.png",
+    "id": "1796567079413"
+  },
+  {
+    "name": "ppsh 41",
+    "category": "submetralhadora",
+    "playstyle": "Curto Alcance",
+    "game": "MW4",
+    "image": "/uploads/1796567153843.png",
+    "id": "1796567153913"
+  },
+  {
+    "name": "csg-35",
+    "category": "submetralhadora",
+    "playstyle": "Curto Alcance",
+    "game": "MW4",
+    "image": "/uploads/1796568268544.png",
+    "id": "1796568268619"
   }
 ]
