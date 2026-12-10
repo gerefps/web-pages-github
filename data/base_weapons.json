@@ -470,5 +470,37 @@
     "game": "MW4",
     "image": "/uploads/1796568268544.png",
     "id": "1796568268619"
+  },
+  {
+    "name": "REZI 12",
+    "category": "ESCOPETA",
+    "playstyle": "Curto Alcance",
+    "game": "MW4",
+    "image": "/uploads/1796939876879.png",
+    "id": "1796939877092"
+  },
+  {
+    "name": "jak 12",
+    "category": "ESCOPETA",
+    "playstyle": "Curto Alcance",
+    "game": "MW4",
+    "image": "/uploads/1796940156414.png",
+    "id": "1796940156482"
+  },
+  {
+    "name": "mosin- nagant",
+    "category": "fuzil de precisão",
+    "playstyle": "Fuzil de Atirador",
+    "game": "MW4",
+    "image": "/uploads/1796940513456.png",
+    "id": "1796940513536"
+  },
+  {
+    "name": "kg-7 vulcAN",
+    "category": "FUZIL DE PRECISAO",
+    "playstyle": "Atirador de Elite",
+    "game": "MW4",
+    "image": "/uploads/1796940913450.png",
+    "id": "1796940913524"
   }
 ]
