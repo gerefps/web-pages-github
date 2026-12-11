@@ -953,11 +953,22 @@
         }
 
         @media (max-width: 768px) {
+            /* Filtros em uma única linha com rolagem lateral (antes ocupavam 3 linhas e empurravam as armas para baixo) */
             .filters-container {
-                flex-wrap: wrap;
-                justify-content: center;
-                overflow-x: visible;
-                padding-bottom: 0;
+                flex-wrap: nowrap;
+                justify-content: flex-start;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scroll-snap-type: x proximity;
+                padding-bottom: 4px;
+                margin-bottom: 18px;
+                -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+                mask-image: linear-gradient(to right, #000 85%, transparent);
+            }
+            .filters-container .filter-btn {
+                flex-shrink: 0;
+                white-space: nowrap;
+                scroll-snap-align: start;
             }
             .top-nav {
                 padding: 10px 12px;
@@ -1019,10 +1030,18 @@
                 gap: 6px;
                 width: 100%;
             }
+            /* Nome da arma nunca quebra no meio da palavra ("STRIDE / R 300"): a categoria desce de linha */
+            .weapon-header-info > div:first-child {
+                flex-wrap: wrap;
+                row-gap: 2px;
+            }
             .weapon-header-info h2 {
                 font-size: 24px;
                 white-space: normal;
-                word-break: break-word;
+                word-break: normal;
+                overflow-wrap: normal;
+                flex: 0 1 auto;
+                max-width: 100%;
             }
             .meta-tags {
                 gap: 6px;
@@ -1083,8 +1102,13 @@
             .weapon-image img {
                 max-height: 160px;
             }
+            /* Código da classe visível já na lista (é o que a pessoa procura no celular); toque copia */
             .weapon-code-pill {
-                display: none;
+                display: inline-flex;
+                font-size: 13px;
+                padding: 8px 12px;
+                min-height: 36px;
+                letter-spacing: 0.5px;
             }
         }
 
@@ -1126,7 +1150,8 @@
         .meta-card {
             width: 100%;
             border-radius: 20px;
-            background: radial-gradient(circle at 50% 35%, rgba(0, 25, 45, 0.42) 0%, rgba(2, 6, 12, 0.85) 100%),
+            background: 
+                radial-gradient(circle at 50% 35%, rgba(0, 25, 45, 0.42) 0%, rgba(2, 6, 12, 0.85) 100%),
                 url('fundo_card_blur.jpg') center/cover no-repeat;
             border: 2px solid rgba(0, 210, 255, 0.5);
             box-shadow: 
@@ -1542,10 +1567,13 @@
             
             let mw4Catalog = null;
             (async () => {
-                try {
-                    const r = await fetch('data/mw4_catalog.json');
-                    if (r.ok) mw4Catalog = await r.json();
-                } catch(e) {}
+                // Versão leve (~60 KB) com só os acessórios; o catálogo completo (1,8 MB) fica de reserva.
+                for (const url of ['data/mw4_attachments.json', 'data/mw4_catalog.json']) {
+                    try {
+                        const r = await fetch(url);
+                        if (r.ok) { mw4Catalog = await r.json(); break; }
+                    } catch(e) {}
+                }
             })();
 
             function getAttachmentMeta(weapon, slot, item) {
@@ -1660,10 +1688,21 @@
                 // Sort weapons by votes descending
                 allWeapons.sort((a, b) => (b.votos || 0) - (a.votos || 0));
 
-                // Set last updated date
-                const now = new Date();
-                const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
-                document.getElementById('lastUpdated').textContent = `Atualizado em ${now.toLocaleDateString('pt-BR', options)}`;
+                // Data real da última atualização publicada (manifest.json do "Exportar p/ GitHub").
+                // Antes mostrava a data de hoje sempre, mesmo sem atualização.
+                (async () => {
+                    const el = document.getElementById('lastUpdated');
+                    try {
+                        const r = await fetch('manifest.json', { cache: 'no-cache' });
+                        const m = r.ok ? await r.json() : null;
+                        const d = m && m.exportedAt ? new Date(m.exportedAt) : null;
+                        if (d && !isNaN(d)) {
+                            el.textContent = `Atualizado em ${d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'America/Sao_Paulo' })}`;
+                            return;
+                        }
+                    } catch(e) {}
+                    el.style.display = 'none';
+                })();
 
                 // Set meta count badge
                 const metaCount = allWeapons.filter(w => {
@@ -1674,6 +1713,8 @@
                 if (badgeEl && metaCount > 0) badgeEl.textContent = metaCount;
 
                 // Show meta banner if any weapon updated today has absoluteMeta
+                const now = new Date();
+                const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
                 const todayStr = now.toLocaleDateString('pt-BR', options);
                 const hasMetaToday = allWeapons.some(w => {
                     if (!w.absoluteMeta) return false;
@@ -1951,7 +1992,7 @@
                         for (const [slot, item] of Object.entries(w.attachments)) {
                             const attMeta = getAttachmentMeta(w, slot, item);
                             if (attMeta.name && attMeta.name.trim() !== '') {
-                                const iconTag = attMeta.icon ? `<img src="${attMeta.icon}" alt="" style="width:30px; height:30px; object-fit:contain; flex-shrink:0; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.6));">` : '';
+                                const iconTag = attMeta.icon ? `<img loading="lazy" decoding="async" src="${attMeta.icon}" alt="" style="width:30px; height:30px; object-fit:contain; flex-shrink:0; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.6));">` : '';
                                 const unlockTag = attMeta.unlock ? `<span style="font-size:9.5px; color:#34d399; background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.35); padding:1px 6px; border-radius:4px; font-weight:bold; letter-spacing:0;">${attMeta.unlock}</span>` : '';
 
                                 if (attMeta.icon || attMeta.unlock) {
@@ -2020,7 +2061,7 @@
                                             ${attachmentsHtml}
                                         </div>
                                         <div class="weapon-image" style="flex: 1; min-width: 180px; display: flex; justify-content: center; align-items: center;">
-                                            <img src="${imgSrc}" alt="${w.weaponName}" style="max-width: 100%; max-height: 120px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x150/161b22/8b949e?text=Arma';">
+                                            <img loading="lazy" decoding="async" src="${imgSrc}" alt="${w.weaponName}" style="max-width: 100%; max-height: 120px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x150/161b22/8b949e?text=Arma';">
                                         </div>
                                     </div>
                                 </div>
@@ -2035,7 +2076,7 @@
                             <div class="weapon-header-btn" style="align-items: center;">
                                 <div class="weapon-header-left" style="align-items: center; width: 100%;">
                                     <div class="pro-creator-header" style="width: 100%;">
-                                        <img src="${g.photoUrl}" alt="${g.proName}" class="pro-avatar" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=' + encodeURIComponent('${g.proName}') + '&background=00d2ff&color=000&bold=true';">
+                                        <img loading="lazy" decoding="async" src="${g.photoUrl}" alt="${g.proName}" class="pro-avatar" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=' + encodeURIComponent('${g.proName}') + '&background=00d2ff&color=000&bold=true';">
                                         <div class="pro-name-block" style="width: 100%; min-width: 0;">
                                             <div style="display: flex; align-items: center; gap: 8px;">
                                                 <div class="pro-name-label">Criador PRO</div>
@@ -2151,7 +2192,7 @@
                             <div class="weapon-header-left">
                                 <div class="weapon-thumb-wrapper">
                                     <div class="weapon-thumb-glow" style="background: ${borderColor};"></div>
-                                    <img src="${imgSrc}" alt="${w.weaponName || w.name}" class="weapon-thumb" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x150/161b22/8b949e?text=Arma';">
+                                    <img loading="lazy" decoding="async" src="${imgSrc}" alt="${w.weaponName || w.name}" class="weapon-thumb" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x150/161b22/8b949e?text=Arma';">
                                 </div>
                                 <div class="weapon-header-info">
                                     <div style="display:flex; align-items:baseline; gap:10px;">
@@ -2175,7 +2216,7 @@
                         <div class="accordion-body">
                             <div class="attachments-grid">${attachmentsHtml}<div style="background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.2) 100%); border: 1px solid rgba(0,210,255,0.15); padding: 12px 16px; border-radius: 8px; display: flex; align-items: center; gap: 10px;"><button class="vote-btn" data-weapon-id="${w.id}" style="flex: 1; padding: 8px 12px; background: rgba(0,210,255,0.06); border: 1px solid rgba(0,210,255,0.25); border-radius: 6px; color: #00d2ff; font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px; white-space: nowrap;">${hasVoted(w.id) ? '✅ Aprovado!' : '👍 Aprovar esta classe'}</button><span class="vote-counter" style="color: #6e7681; font-size: 11px; font-family: var(--font-mono); white-space: nowrap;">${w.votos || 0} votos</span></div></div>
                             <div class="weapon-image">
-                                <img src="${imgSrc}" alt="${w.name}" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x150/161b22/8b949e?text=Arma';">
+                                <img loading="lazy" decoding="async" src="${imgSrc}" alt="${w.name}" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x150/161b22/8b949e?text=Arma';">
                                 
                             </div>
                         </div>
