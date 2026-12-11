@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             <div class="stories-preview">
                 <div class="stories-card-mini">
                     <div class="weapon-header">
-                        <div class="weapon-subtitle">CLASSES DO GEREFPS</div>
+                        <div class="weapon-subtitle">CLASSES DO GERE</div>
                         <div class="weapon-title" style="font-size:1.8rem;">${weapon.name}</div>
                     </div>
                     <div class="attachments-list">
@@ -222,7 +222,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             // Subtítulo
             const sub = document.createElement('div');
             sub.setAttribute('style', 'text-align:center; font-size:26px; color:#00d2ff; text-transform:uppercase; letter-spacing:6px; font-weight:800; margin-bottom:8px;');
-            sub.textContent = 'CLASSES DO GEREFPS';
+            sub.textContent = 'CLASSES DO GERE';
             content.appendChild(sub);
 
             // Linha divisória pequena
@@ -283,7 +283,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             const footerText = document.createElement('div');
             footerText.setAttribute('style', 'font-size:20px; color:rgba(255,255,255,0.2); text-transform:uppercase; letter-spacing:8px; font-weight:700;');
-            footerText.textContent = 'GEREFPS';
+            footerText.textContent = 'GERE';
             footer.appendChild(footerText);
 
             content.appendChild(footer);
@@ -345,7 +345,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const dataUrl = URL.createObjectURL(blob);
                 const link = document.createElement('a');
                 const safeName = weapon.name.replace(/[^a-zA-Z0-9]/g, '_');
-                link.download = `GEREFPS_${safeName}.jpg`;
+                link.download = `GERE_${safeName}.jpg`;
                 link.href = dataUrl;
                 link.click();
 

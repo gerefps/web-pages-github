@@ -1430,7 +1430,34 @@
             color: #ffffff;
             box-shadow: 0 0 20px rgba(0, 210, 255, 0.45);
             transform: translateY(-2px);
-        }</style>
+        }
+        /* ===== Pontos estratégicos (prévia) ===== */
+        .ico { width: 1em; height: 1em; display: inline-block; vertical-align: -0.14em; flex-shrink: 0; }
+        .sidebar-icon { display: inline-flex; align-items: center; justify-content: center; color: var(--brand-color, #00d2ff); }
+        .sidebar-icon .ico { width: 16px; height: 16px; }
+        .accordion-arrow .ico { width: 16px; height: 16px; }
+        .weapon-code-pill .copy-icon { display: inline-flex; }
+
+        /* Etiquetas de estilo na paleta azul da marca */
+        .tag-curto { background: rgba(47, 123, 255, 0.14); color: #6ea8ff; border: 1px solid rgba(47, 123, 255, 0.35); }
+        .tag-sniper { background: rgba(154, 217, 255, 0.10); color: #b4e4ff; border: 1px solid rgba(154, 217, 255, 0.30); }
+        .tag-suporte { background: rgba(76, 111, 255, 0.14); color: #8ea2ff; border: 1px solid rgba(76, 111, 255, 0.35); }
+        .tag-meta { background: rgba(0, 210, 255, 0.16); color: #ffffff; border: 1px solid rgba(0, 210, 255, 0.55); }
+
+        /* TOP escolhido no painel do Mestre */
+        .rank-top {
+            display: inline-flex; align-items: center; align-self: center; flex-shrink: 0;
+            font-family: 'Teko', sans-serif; font-weight: 600; font-size: 19px; line-height: 1; letter-spacing: 0.04em;
+            padding: 4px 9px 2px; border-radius: 6px; background: #00d2ff; color: #001018;
+            box-shadow: 0 0 14px rgba(0, 210, 255, 0.45);
+        }
+        .weapon-accordion.is-top {
+            border-color: rgba(0, 210, 255, 0.45) !important;
+            background: linear-gradient(90deg, rgba(0, 210, 255, 0.10) 0%, rgba(0, 210, 255, 0.02) 45%, transparent 100%), var(--card-bg, rgba(6, 12, 26, 0.55));
+            box-shadow: 0 0 0 1px rgba(0, 210, 255, 0.12), 0 10px 30px rgba(0, 150, 255, 0.10);
+        }
+        @media (max-width: 768px) { .rank-top { font-size: 17px; padding: 3px 7px 1px; } }
+</style>
     <script src="html2canvas.min.js"></script>
 </head>
 <body>
@@ -1443,7 +1470,7 @@
             <a href="/instagram.html" class="nav-link-item" id="nav-gerador" style="display: none;">Gerador de Posts</a>
             <a href="/admin_weapons.html" class="nav-link-item master-only" style="display: none;">Banco de Armas</a>
             <a href="/admin_overlays.html" class="nav-link-item master-only" style="display: none;">Overlays</a>
-            <button class="btn-support" onclick="document.getElementById('livepixModal').style.display='flex'">☕ Apoie o Projeto</button>
+            <button class="btn-support" onclick="document.getElementById('livepixModal').style.display='flex'"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.4 8.6 3 5 6.5 5c2 0 3.5 1.2 5.5 3.4C14 6.2 15.5 5 17.5 5 21 5 22.6 8.6 21.2 11.4 19 15.6 12 20 12 20z"/></svg> Apoie o Projeto</button>
             <a href="/login.html" id="nav-login-btn" class="btn-login">LOGIN</a>
         </div>
     </nav>
@@ -1455,23 +1482,23 @@
             <div class="sidebar-section">
                 <div class="sidebar-section-title">Ranking de Loadouts</div>
                 <button class="sidebar-link active" data-filter="All">
-                    <span class="sidebar-icon">🎯</span> Todos
+                    <span class="sidebar-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span> Todos
                 </button>
                 <button class="sidebar-link" data-filter="Meta Absoluto">
-                    <span class="sidebar-icon">👑</span> Meta Absoluto
+                    <span class="sidebar-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></span> Meta Absoluto
                     <span class="sidebar-badge" id="badge-meta"></span>
                 </button>
                 <button class="sidebar-link" data-filter="Longo Alcance">
-                    <span class="sidebar-icon">🔭</span> Longo Alcance
+                    <span class="sidebar-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></span> Longo Alcance
                 </button>
                 <button class="sidebar-link" data-filter="Curto Alcance">
-                    <span class="sidebar-icon">⚡</span> Curto Alcance
+                    <span class="sidebar-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span> Curto Alcance
                 </button>
                 <button class="sidebar-link" data-filter="Atirador de Elite">
-                    <span class="sidebar-icon">🎯</span> Atirador de Elite
+                    <span class="sidebar-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg></span> Atirador de Elite
                 </button>
                 <button class="sidebar-link" data-filter="Fuzil de Atirador">
-                    <span class="sidebar-icon">🛡️</span> Fuzil de Atirador
+                    <span class="sidebar-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span> Fuzil de Atirador
                 </button>
             </div>
 
@@ -1480,24 +1507,24 @@
             <div class="sidebar-section">
                 <div class="sidebar-section-title">Criadores</div>
                 <button class="sidebar-link" data-filter="PRO">
-                    <span class="sidebar-icon">⭐</span> Criadores PRO
+                    <span class="sidebar-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></span> Criadores PRO
                 </button>
                 <button class="sidebar-link" data-filter="CardsMeta" style="border-left-color: #00d2ff;">
-                    <span class="sidebar-icon">🃏</span> Cards dos Metas
+                    <span class="sidebar-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg></span> Cards dos Metas
                 </button>
             </div>
 
 
             
             <div class="sidebar-section" style="text-align: center; margin-top: 5px; padding-bottom: 20px;">
-                <p style="color: #6e7681; font-size: 12px; margin: 0;">Criado com ❤️ por <strong style="color: var(--brand-color);">Gerefps</strong></p>
+                <p style="color: #6e7681; font-size: 12px; margin: 0;">Criado com <span style="color:#00d2ff;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.4 8.6 3 5 6.5 5c2 0 3.5 1.2 5.5 3.4C14 6.2 15.5 5 17.5 5 21 5 22.6 8.6 21.2 11.4 19 15.6 12 20 12 20z"/></svg></span> por <strong style="color: var(--brand-color);">Gere</strong></p>
                 <p style="color: #484f58; font-size: 11px; margin: 4px 0 12px 0;">Ferramenta independente da comunidade.</p>
-                <a href="https://www.instagram.com/gerefps_/" target="_blank" style="display: inline-block; padding: 6px 12px; background: rgba(0, 240, 255, 0.05); border: 1px solid rgba(0, 240, 255, 0.3); color: var(--brand-color); text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.2s; box-shadow: 0 0 10px rgba(0,240,255,0.05);" onmouseover="this.style.background='rgba(0, 240, 255, 0.15)'; this.style.borderColor='var(--brand-color)';" onmouseout="this.style.background='rgba(0, 240, 255, 0.05)'; this.style.borderColor='rgba(0, 240, 255, 0.3)';">Conheça Gerefps</a>
+                <a href="https://www.instagram.com/ogere.oficial/" target="_blank" style="display: inline-block; padding: 6px 12px; background: rgba(0, 240, 255, 0.05); border: 1px solid rgba(0, 240, 255, 0.3); color: var(--brand-color); text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.2s; box-shadow: 0 0 10px rgba(0,240,255,0.05);" onmouseover="this.style.background='rgba(0, 240, 255, 0.15)'; this.style.borderColor='var(--brand-color)';" onmouseout="this.style.background='rgba(0, 240, 255, 0.05)'; this.style.borderColor='rgba(0, 240, 255, 0.3)';">Conheça o Gere</a>
                 <button id="pix-btn" onclick="
                     navigator.clipboard.writeText('mathgerelima@gmail.com').then(() => {
                         const btn = document.getElementById('pix-btn');
                         const orig = btn.innerHTML;
-                        btn.innerHTML = '✅ Chave Pix copiada!';
+                        btn.innerHTML = 'Chave Pix copiada!';
                         btn.style.background = 'rgba(63, 185, 80, 0.15)';
                         btn.style.borderColor = '#3fb950';
                         btn.style.color = '#3fb950';
@@ -1508,7 +1535,7 @@
                             btn.style.color = '#22c55e';
                         }, 3000);
                     });
-                " style="display: inline-block; margin-top: 8px; padding: 6px 12px; background: rgba(34, 197, 94, 0.05); border: 1px solid rgba(34, 197, 94, 0.3); color: #22c55e; border-radius: 4px; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.2s; cursor: pointer; font-family: 'Outfit', sans-serif; box-shadow: 0 0 10px rgba(34,197,94,0.05);" onmouseover="this.style.background='rgba(34, 197, 94, 0.15)'; this.style.borderColor='#22c55e';" onmouseout="this.style.background='rgba(34, 197, 94, 0.05)'; this.style.borderColor='rgba(34, 197, 94, 0.3)';">💚 Apoie via Pix</button>
+                " style="display: inline-block; margin-top: 8px; padding: 6px 12px; background: rgba(34, 197, 94, 0.05); border: 1px solid rgba(34, 197, 94, 0.3); color: #22c55e; border-radius: 4px; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.2s; cursor: pointer; font-family: 'Outfit', sans-serif; box-shadow: 0 0 10px rgba(34,197,94,0.05);" onmouseover="this.style.background='rgba(34, 197, 94, 0.15)'; this.style.borderColor='#22c55e';" onmouseout="this.style.background='rgba(34, 197, 94, 0.05)'; this.style.borderColor='rgba(34, 197, 94, 0.3)';">Apoie via Pix</button>
             </div>
         </aside>
 
@@ -1542,12 +1569,12 @@
                 <button class="filter-btn" data-filter="Atirador de Elite">Atirador de Elite</button>
                 <button class="filter-btn" data-filter="Fuzil de Atirador">Fuzil de Atirador</button>
                 <button class="filter-btn filter-btn-pro" data-filter="PRO">Criadores PRO</button>
-                <button class="filter-btn filter-btn-cards" data-filter="CardsMeta" style="border-color: rgba(0, 210, 255, 0.4); color: #00d2ff;">🃏 Cards dos Metas</button>
+                <button class="filter-btn filter-btn-cards" data-filter="CardsMeta" style="border-color: rgba(0, 210, 255, 0.4); color: #00d2ff;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg> Cards dos Metas</button>
             </div>
 
             <!-- Meta Update Banner -->
             <div id="meta-banner" style="display:none; background: linear-gradient(90deg, rgba(0,240,255,0.08) 0%, rgba(0,210,255,0.04) 100%); border: 1px solid rgba(0,240,255,0.25); border-radius: 8px; padding: 12px 20px; margin-bottom: 16px; display: none; align-items: center; justify-content: space-between; gap: 12px; animation: pulse-border 2s infinite;">
-                <span style="color: #00d2ff; font-size: 13px; font-weight: 700; letter-spacing: 0.5px;">⚡ META ATUALIZADA HOJE! Confira as classes mais recentes.</span>
+                <span style="color: #00d2ff; font-size: 13px; font-weight: 700; letter-spacing: 0.5px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg> META ATUALIZADA HOJE! Confira as classes mais recentes.</span>
                 <button onclick="document.getElementById('meta-banner').style.display='none'" style="background: none; border: none; color: #6e7681; cursor: pointer; font-size: 18px; line-height: 1; padding: 0;">×</button>
             </div>
 
@@ -1605,6 +1632,30 @@
                 return { name, icon, unlock };
             }
         
+            // Exibição padronizada (o cadastro não muda): junta grafias da mesma categoria
+            function normCategory(raw) {
+                const c = String(raw || '').trim().toUpperCase().replace(/\s+/g, ' ');
+                const map = {
+                    'SMGS': 'SUBMETRALHADORA', 'SMG': 'SUBMETRALHADORA',
+                    'FUZIS DE ASSALTO': 'FUZIL DE ASSALTO', 'FUZIL DE ASSAULTO': 'FUZIL DE ASSALTO', 'FUZL DE ASSALTO': 'FUZIL DE ASSALTO',
+                    'FUZIS DE PRECISÃO': 'FUZIL DE PRECISÃO', 'FUZIL DE PRECISAO': 'FUZIL DE PRECISÃO',
+                    'FUZIS DE ATIRADOR': 'FUZIL DE ATIRADOR', 'PISTOLAS': 'PISTOLA', 'ESCOPETAS': 'ESCOPETA'
+                };
+                return map[c] || c || 'ARMA';
+            }
+            // "0,690 MS", "0,560" e "690 MS" viram "690 MS"; zero ou vazio não aparece
+            function normTTK(raw) {
+                const m = String(raw || '').replace(',', '.').match(/[\d.]+/);
+                if (!m) return '';
+                let n = parseFloat(m[0]);
+                if (!isFinite(n) || n <= 0) return '';
+                if (n < 10) n = n * 1000;
+                return Math.round(n) + ' MS';
+            }
+            // Posição escolhida no painel do Mestre (TOP 1, 2 ou 3); 99 = sem posição
+            const topOf = w => { const n = Number(w.rankTop); return n >= 1 && n <= 3 ? n : 99; };
+            const gameOrder = w => ((w.game || 'BO7').toUpperCase() === 'MW4' ? 1 : 0);
+
             let allWeapons = [];
             let baseWeaponsList = [];
             let allPros = [];
@@ -1634,7 +1685,7 @@
                     }).catch(e => console.warn('Voto não registrado:', e));
                 }
                 localStorage.setItem('voted_' + weaponId, '1');
-                btnEl.innerHTML = '✅ Aprovado!';
+                btnEl.innerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Aprovado!';
                 btnEl.disabled = true;
                 btnEl.style.background = 'rgba(63, 185, 80, 0.15)';
                 btnEl.style.borderColor = '#3fb950';
@@ -1685,8 +1736,11 @@
             allWeapons = pubRes;
             allPros = proRes;
 
-                // Sort weapons by votes descending
-                allWeapons.sort((a, b) => (b.votos || 0) - (a.votos || 0));
+                // TOP 1, 2, 3 escolhidos no Mestre primeiro; depois o resto pelos votos
+                allWeapons.sort((a, b) =>
+                    (topOf(a) - topOf(b)) ||
+                    (topOf(a) < 99 ? gameOrder(a) - gameOrder(b) : 0) ||
+                    ((b.votos || 0) - (a.votos || 0)));
 
                 // Data real da última atualização publicada (manifest.json do "Exportar p/ GitHub").
                 // Antes mostrava a data de hoje sempre, mesmo sem atualização.
@@ -1817,8 +1871,8 @@
                     let originalSpanText = null;
 
                     if (iconEl) {
-                        originalIcon = iconEl.textContent;
-                        iconEl.textContent = '✓';
+                        originalIcon = iconEl.innerHTML;
+                        iconEl.innerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
                         btnEl.childNodes.forEach(n => {
                             if (n.nodeType === 3 && n.textContent.trim().length > 0) {
                                 n.originalText = n.textContent;
@@ -1827,14 +1881,14 @@
                         });
                     } else if (spanText) {
                         originalSpanText = spanText.innerHTML;
-                        spanText.innerHTML = 'COPIADO COM SUCESSO! ✓';
+                        spanText.innerHTML = 'COPIADO COM SUCESSO!';
                         spanText.style.color = '#3fb950';
                     }
 
                     setTimeout(() => {
                         btnEl.classList.remove('copied');
                         if (iconEl) {
-                            iconEl.textContent = originalIcon || '📋';
+                            iconEl.innerHTML = originalIcon || '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
                             btnEl.childNodes.forEach(n => {
                                 if (n.nodeType === 3 && n.originalText) {
                                     n.textContent = n.originalText;
@@ -1928,10 +1982,10 @@
                                     ${attsHtml}
                                 </div>
 
-                                ${w.ttk ? `
+                                ${normTTK(w.ttk) ? `
                                     <div class="card-box card-ttk-row">
                                         <div class="card-box-label">TTK</div>
-                                        <div class="card-box-value" style="font-family:'Montserrat',sans-serif; font-size:20px; font-weight:900; color:#00d2ff;">${w.ttk}</div>
+                                        <div class="card-box-value" style="font-family:'Montserrat',sans-serif; font-size:20px; font-weight:900; color:#00d2ff;">${normTTK(w.ttk)}</div>
                                     </div>
                                 ` : ''}
 
@@ -1946,7 +2000,7 @@
                             </div>
 
                             <div class="card-actions-bar">
-                                <button class="btn-download-card" onclick="downloadMetaCard('${cardId}', '${w.weaponName || w.name || 'Arma'}', this)">📸 Baixar Card</button>
+                                <button class="btn-download-card" onclick="downloadMetaCard('${cardId}', '${w.weaponName || w.name || 'Arma'}', this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg> Baixar Card</button>
                             </div>
                         `;
 
@@ -2015,8 +2069,8 @@
                         }
                     }
 
-                            if (w.ttk) {
-                                attachmentsHtml += `<div class="attachment-pill"><span style="color: #ff2a9d;">TTK</span> ${w.ttk}</div>`;
+                            if (normTTK(w.ttk)) {
+                                attachmentsHtml += `<div class="attachment-pill"><span style="color: #00d2ff;">TTK</span> ${normTTK(w.ttk)}</div>`;
                             }
 
                             // Get weapon image from base weapons if not directly available
@@ -2028,11 +2082,11 @@
                             if (!imgSrc) imgSrc = 'https://via.placeholder.com/300x150/161b22/8b949e?text=Sem+Imagem';
 
                             const baseW = baseWeaponsList.find(b => b.id === w.baseWeaponId) || {};
-                            const category = baseW.category || 'Arma';
+                            const category = normCategory(baseW.category);
 
                             // Code pill for inner weapon header
                             const codePillHtml = w.code 
-                                ? `<div class="weapon-code-pill" data-code="${w.code}" ><span class="copy-icon">📋</span> ${w.code}</div>` 
+                                ? `<div class="weapon-code-pill" data-code="${w.code}" ><span class="copy-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span> ${w.code}</div>` 
                                 : '';
 
                             // Code pill for attachments list
@@ -2087,7 +2141,7 @@
                                     </div>
                                 </div>
                                 <div class="weapon-header-right">
-                                    <div class="accordion-arrow">▼</div>
+                                    <div class="accordion-arrow"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
                                 </div>
                             </div>
                             <div class="accordion-body" style="flex-direction: column; gap: 24px;">
@@ -2139,7 +2193,7 @@
                 filtered.forEach(w => {
                     const baseW = baseWeaponsList.find(b => b.id === w.baseWeaponId) || {};
                     const imgSrc = w.image || baseW.image || 'https://via.placeholder.com/300x150/161b22/8b949e?text=Sem+Imagem';
-                    const category = baseW.category || w.category || 'Arma';
+                    const category = normCategory(baseW.category || w.category);
                     const playstyle = w.playstyle || baseW.playstyle || 'Longo Alcance';
                     const isAbsoluteMeta = w.absoluteMeta === true || playstyle === 'Meta Absoluto';
                     const displayPlaystyle = playstyle === 'Meta Absoluto' ? 'Longo Alcance' : playstyle;
@@ -2148,9 +2202,9 @@
                     // Border color based on playstyle
                     const borderColors = {
                         'Longo Alcance': '#00d2ff',
-                        'Curto Alcance': '#ff2a9d',
-                        'Atirador de Elite': '#ff3333',
-                        'Fuzil de Atirador': '#a855f7'
+                        'Curto Alcance': '#2f7bff',
+                        'Atirador de Elite': '#9ad9ff',
+                        'Fuzil de Atirador': '#4c6fff'
                     };
                     const borderColor = borderColors[displayPlaystyle] || '#00d2ff';
 
@@ -2166,13 +2220,13 @@
                         }
                     }
 
-                    if (w.ttk) {
-                        attachmentsHtml += `<div class="attachment-pill"><span style="color: #ff2a9d;">TTK</span> ${w.ttk}</div>`;
+                    if (normTTK(w.ttk)) {
+                        attachmentsHtml += `<div class="attachment-pill"><span style="color: #00d2ff;">TTK</span> ${normTTK(w.ttk)}</div>`;
                     }
 
                     // Code pill for header
                     const codePillHtml = w.code 
-                        ? `<div class="weapon-code-pill" data-code="${w.code}" ><span class="copy-icon">📋</span> ${w.code}</div>` 
+                        ? `<div class="weapon-code-pill" data-code="${w.code}" ><span class="copy-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span> ${w.code}</div>` 
                         : '';
 
                     // Code pill for body (copyable)
@@ -2184,8 +2238,8 @@
                     }
 
                     const row = document.createElement('div');
-                    row.className = 'weapon-accordion';
-                    row.style.setProperty('--dynamic-color', borderColor);
+                    row.className = 'weapon-accordion' + (topOf(w) < 99 ? ' is-top' : '');
+                    row.style.setProperty('--dynamic-color', topOf(w) < 99 ? '#00d2ff' : borderColor);
                     row.style.setProperty('--dynamic-color-glow', borderColor + '40');
                     row.innerHTML = `
                         <div class="weapon-header-btn">
@@ -2196,7 +2250,7 @@
                                 </div>
                                 <div class="weapon-header-info">
                                     <div style="display:flex; align-items:baseline; gap:10px;">
-                                        <h2>${w.weaponName || w.name || 'Arma'}</h2>
+                                        ${topOf(w) < 99 ? `<span class="rank-top">TOP ${topOf(w)}</span>` : ''}<h2>${w.weaponName || w.name || 'Arma'}</h2>
                                         <span class="weapon-category-label">${category}</span> ${(w.game || "BO7").toUpperCase() === "MW4" ? `<span class="game-badge game-badge-mw4">MW4</span>` : `<span class="game-badge game-badge-bo7">BO7</span>`}
                                     </div>
                                     <div class="meta-tags">
@@ -2206,15 +2260,15 @@
                                 </div>
                             </div>
                             <div class="weapon-header-right">
-                                ${w.views && w.views > 0 ? `<span style="color:#484f58; font-size:11px; font-family: var(--font-mono);">&#128065; ${w.views >= 1000 ? (w.views/1000).toFixed(1)+'k' : w.views}</span>` : ''}
-                                ${isAbsoluteMeta && w.recoilImage ? `<button class="recoil-btn" data-img="${w.recoilImage}" data-name="${w.weaponName || w.name}" title="Ver Padrão de Recoil" style="padding: 5px 10px; background: rgba(255,170,0,0.08); border: 1px solid rgba(255,170,0,0.35); border-radius: 6px; color: #ffaa00; font-size: 11px; font-weight: 700; cursor: pointer; font-family: 'Outfit', sans-serif; white-space: nowrap; transition: all 0.2s;">&#127919; Recoil</button>` : ''}
-                                ${isAbsoluteMeta && w.previewVideo ? `<button class="video-preview-btn" data-video="${w.previewVideo}" data-name="${w.weaponName || w.name}" title="Ver Prévia da Arma" style="padding: 5px 10px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.35); border-radius: 6px; color: #818cf8; font-size: 11px; font-weight: 700; cursor: pointer; font-family: 'Outfit', sans-serif; white-space: nowrap; transition: all 0.2s;">&#9654; Prévia</button>` : ''}
+                                ${w.views && w.views > 0 ? `<span style="color:#484f58; font-size:11px; font-family: var(--font-mono);"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> ${w.views >= 1000 ? (w.views/1000).toFixed(1)+'k' : w.views}</span>` : ''}
+                                ${isAbsoluteMeta && w.recoilImage ? `<button class="recoil-btn" data-img="${w.recoilImage}" data-name="${w.weaponName || w.name}" title="Ver Padrão de Recoil" style="padding: 5px 10px; background: rgba(255,170,0,0.08); border: 1px solid rgba(255,170,0,0.35); border-radius: 6px; color: #ffaa00; font-size: 11px; font-weight: 700; cursor: pointer; font-family: 'Outfit', sans-serif; white-space: nowrap; transition: all 0.2s;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg> Recoil</button>` : ''}
+                                ${isAbsoluteMeta && w.previewVideo ? `<button class="video-preview-btn" data-video="${w.previewVideo}" data-name="${w.weaponName || w.name}" title="Ver Prévia da Arma" style="padding: 5px 10px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.35); border-radius: 6px; color: #818cf8; font-size: 11px; font-weight: 700; cursor: pointer; font-family: 'Outfit', sans-serif; white-space: nowrap; transition: all 0.2s;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg> Prévia</button>` : ''}
                                 ${codePillHtml}
-                                <div class="accordion-arrow">▼</div>
+                                <div class="accordion-arrow"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
                             </div>
                         </div>
                         <div class="accordion-body">
-                            <div class="attachments-grid">${attachmentsHtml}<div style="background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.2) 100%); border: 1px solid rgba(0,210,255,0.15); padding: 12px 16px; border-radius: 8px; display: flex; align-items: center; gap: 10px;"><button class="vote-btn" data-weapon-id="${w.id}" style="flex: 1; padding: 8px 12px; background: rgba(0,210,255,0.06); border: 1px solid rgba(0,210,255,0.25); border-radius: 6px; color: #00d2ff; font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px; white-space: nowrap;">${hasVoted(w.id) ? '✅ Aprovado!' : '👍 Aprovar esta classe'}</button><span class="vote-counter" style="color: #6e7681; font-size: 11px; font-family: var(--font-mono); white-space: nowrap;">${w.votos || 0} votos</span></div></div>
+                            <div class="attachments-grid">${attachmentsHtml}<div style="background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.2) 100%); border: 1px solid rgba(0,210,255,0.15); padding: 12px 16px; border-radius: 8px; display: flex; align-items: center; gap: 10px;"><button class="vote-btn" data-weapon-id="${w.id}" style="flex: 1; padding: 8px 12px; background: rgba(0,210,255,0.06); border: 1px solid rgba(0,210,255,0.25); border-radius: 6px; color: #00d2ff; font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px; white-space: nowrap;">${hasVoted(w.id) ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Aprovado!' : '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg> Aprovar esta classe'}</button><span class="vote-counter" style="color: #6e7681; font-size: 11px; font-family: var(--font-mono); white-space: nowrap;">${w.votos || 0} votos</span></div></div>
                             <div class="weapon-image">
                                 <img loading="lazy" decoding="async" src="${imgSrc}" alt="${w.name}" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x150/161b22/8b949e?text=Arma';">
                                 
@@ -2297,7 +2351,7 @@
                 const card = document.getElementById(cardId);
                 if (!card) return;
                 const origText = btnEl.innerHTML;
-                btnEl.innerHTML = '⏳ Gerando Card...';
+                btnEl.innerHTML = 'Gerando card...';
                 btnEl.disabled = true;
 
                 const executeCapture = () => {
@@ -2347,7 +2401,7 @@
                             setTimeout(() => document.body.removeChild(a), 1000);
                         }
 
-                        btnEl.innerHTML = '✅ Card Baixado!';
+                        btnEl.innerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Card baixado!';
                         setTimeout(() => {
                             btnEl.innerHTML = origText;
                             btnEl.disabled = false;
@@ -2385,7 +2439,7 @@
                 if (!code) return;
                 navigator.clipboard.writeText(code).then(() => {
                     const origText = btnEl.innerHTML;
-                    btnEl.innerHTML = '✓ Copiado!';
+                    btnEl.innerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Copiado!';
                     btnEl.style.color = '#3fb950';
                     btnEl.style.borderColor = '#3fb950';
                     setTimeout(() => {
@@ -2404,7 +2458,7 @@
     <div id="videoPreviewModal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.93); backdrop-filter:blur(10px); align-items:center; justify-content:center;" onclick="if(event.target===this){this.style.display='none'; document.getElementById('videoPreviewPlayer').pause();}">
         <div style="position:relative; max-width:540px; width:92%; background:#0d1117; border:1px solid rgba(99,102,241,0.3); border-radius:16px; padding:20px; text-align:center; box-shadow: 0 0 40px rgba(99,102,241,0.2);">
             <button onclick="document.getElementById('videoPreviewModal').style.display='none'; document.getElementById('videoPreviewPlayer').pause();" style="position:absolute; top:12px; right:16px; background:none; border:none; color:#6e7681; font-size:22px; cursor:pointer; line-height:1;">&times;</button>
-            <div style="font-size:11px; font-weight:700; color:#818cf8; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">&#9654; Prévia da Arma</div>
+            <div style="font-size:11px; font-weight:700; color:#818cf8; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg> Prévia da Arma</div>
             <h3 id="videoPreviewName" style="font-family:'Teko',sans-serif; font-size:28px; color:#fff; margin:0 0 14px 0; text-transform:uppercase;"></h3>
             <video id="videoPreviewPlayer" style="width:100%; border-radius:10px; border:1px solid rgba(255,255,255,0.06); background:#000; max-height:65vh;" controls autoplay muted playsinline loop></video>
             <p style="color:#6e7681; font-size:11px; margin-top:12px;">Campo de tiro &mdash; veja a cadência e o recuo na prática.</p>
@@ -2415,7 +2469,7 @@
     <div id="recoilModal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.88); backdrop-filter:blur(8px); align-items:center; justify-content:center;" onclick="if(event.target===this) this.style.display='none';">
         <div style="position:relative; max-width:480px; width:90%; background:#0d1117; border:1px solid rgba(255,170,0,0.3); border-radius:16px; padding:24px; text-align:center; box-shadow: 0 0 40px rgba(255,170,0,0.15);">
             <button onclick="document.getElementById('recoilModal').style.display='none'" style="position:absolute; top:12px; right:16px; background:none; border:none; color:#6e7681; font-size:22px; cursor:pointer; line-height:1;">&times;</button>
-            <div style="font-size:11px; font-weight:700; color:#ffaa00; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">🎯 Padrão de Recoil</div>
+            <div style="font-size:11px; font-weight:700; color:#ffaa00; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg> Padrão de Recoil</div>
             <h3 id="recoilModalName" style="font-family:'Teko',sans-serif; font-size:32px; color:#fff; margin:0 0 16px 0; text-transform:uppercase;"></h3>
             <img id="recoilModalImg" src="" alt="Padrão de Recoil" style="max-width:100%; max-height:60vh; border-radius:10px; border:1px solid rgba(255,255,255,0.06); object-fit:contain;">
             <p style="color:#6e7681; font-size:12px; margin-top:14px; line-height:1.5;">Este é o padrão de recoil da arma. Use como referência para treinar o controle de recoil e dominar o lobbies.</p>
@@ -2427,7 +2481,7 @@
         <div class="livepix-content">
             <button class="close-livepix" onclick="document.getElementById('livepixModal').style.display='none'">×</button>
             <h2>Apoie o <span>Projeto</span></h2>
-            <p>O <strong>WARZONE BR METAS</strong> é desenvolvido de forma 100% independente por <strong>Gerefps</strong>. Se as classes te ajudaram a amassar nos lobbies, considere apoiar para mantermos a ferramenta no ar e sempre atualizada!</p>
+            <p>O <strong>WARZONE BR METAS</strong> é desenvolvido de forma 100% independente por <strong>Gere</strong>. Se as classes te ajudaram a amassar nos lobbies, considere apoiar para mantermos a ferramenta no ar e sempre atualizada!</p>
             
             <iframe src="https://widget.livepix.gg/embed/5e20cd17-fe20-4e73-9c04-63e7ea974a76" width="100%" height="350" style="border:none; border-radius: 8px; margin-bottom: 15px;"></iframe>
             
