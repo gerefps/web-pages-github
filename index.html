@@ -1996,6 +1996,30 @@
         @media (max-width: 768px) {
             .hero-sub { min-height: calc(4 * 1.65em); } /* 4 linhas no celular, com qualquer fonte */
         }
+
+        /* ===== Topo leve para a memória do celular =====
+           O Safari do iPhone fechava a aba ao girar os cards: ~93 camadas de GPU (48 desfoques de vidro,
+           filtros de escurecer, giro 3D). Mesmo visual, bem menos memória. */
+        .hero-card .card-box { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(0, 0, 0, 0.72); }
+        .hero-card .card-att-box { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(0, 0, 0, 0.72); }
+        .hero-card:not(.is-main):not(.is-left):not(.is-right) .hero-card-float { animation: none; }
+        .hero-card .meta-card::after {
+            content: ''; position: absolute; inset: 0; border-radius: inherit; background: #02060c;
+            opacity: 0; transition: opacity .6s ease; pointer-events: none; z-index: 6;
+        }
+        @media (max-width: 768px), (hover: none) {
+            .hero-card.is-left, .hero-card.is-right, .hero-card.is-left:hover, .hero-card.is-right:hover { filter: none; }
+            .hero-card.is-left .meta-card::after, .hero-card.is-right .meta-card::after { opacity: 0.5; }
+            .hero-card.is-left .hero-card-float, .hero-card.is-right .hero-card-float { animation: none; }
+        }
+        @media (hover: none) and (min-width: 769px) {
+            .hero-card.is-left  { transform: translateX(calc(-50% - 185px)) translateY(64px) scale(0.6); }
+            .hero-card.is-right { transform: translateX(calc(-50% + 185px)) translateY(64px) scale(0.6); }
+        }
+        @media (max-width: 768px) {
+            .hero-card.is-left  { transform: translateX(calc(-50% - 128px)) translateY(50px) scale(0.45); }
+            .hero-card.is-right { transform: translateX(calc(-50% + 128px)) translateY(50px) scale(0.45); }
+        }
 </style>
     <script src="html2canvas.min.js"></script>
 </head>
