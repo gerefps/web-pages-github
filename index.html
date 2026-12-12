@@ -1516,6 +1516,88 @@
         }
         .type-group-title small { color: #6e7681; font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
         @media (max-width: 768px) { .type-group-title span { font-size: 23px; } }
+
+        /* ===== SISTEMA TIPOGRÁFICO =====
+           Teko = destaque (marca, títulos, armas, TOP) | Share Tech Mono = interface/HUD, só no peso normal
+           Outfit = botões e texto corrido. Interface sempre em MAIÚSCULAS; parágrafos em caixa normal.
+           Mínimo 11 px no computador e 12 px no celular. Fica no fim do CSS para valer também sobre
+           os estilos escritos direto nos elementos (por isso o !important). */
+        html { font-synthesis: none; } /* nunca engrossar a fonte artificialmente */
+        :root { --t-muted: #8b949e; }
+
+        /* Rótulos de seção (HUD) — 11 px */
+        .sidebar-section-title, .section-title, .type-group-title small {
+            font-family: var(--font-mono) !important; font-size: 11px !important; font-weight: 400 !important;
+            letter-spacing: 1.5px !important; text-transform: uppercase !important; color: var(--t-muted) !important;
+        }
+
+        /* Navegação: barra lateral, filtros e jogo — 13 px */
+        .sidebar-link, .filter-btn {
+            font-family: var(--font-mono) !important; font-size: 13px !important; font-weight: 400 !important;
+            letter-spacing: 1px !important; text-transform: uppercase !important;
+        }
+        .game-tab-btn {
+            font-family: var(--font-mono) !important; font-size: 12px !important; font-weight: 400 !important;
+            letter-spacing: 1px !important; text-transform: uppercase !important;
+        }
+        .sidebar-badge { font-family: var(--font-mono) !important; font-size: 11px !important; font-weight: 400 !important; }
+
+        /* Etiquetas e selos — 11 px */
+        .tag-playstyle { font-size: 11px !important; font-weight: 400 !important; letter-spacing: 1.2px !important; }
+        .game-badge { font-size: 11px !important; font-weight: 400 !important; letter-spacing: 1px !important; }
+        .weapon-category-label {
+            font-size: 12px !important; font-weight: 400 !important; letter-spacing: 1.2px !important; color: var(--t-muted) !important;
+        }
+
+        /* Classe aberta: acessórios e código — mesma fonte mono em todo lugar */
+        .attachment-pill { font-size: 14px !important; font-weight: 400 !important; letter-spacing: 0.5px; }
+        .attachment-pill > span { font-size: 11px !important; font-weight: 400 !important; letter-spacing: 1.5px !important; }
+        .attachment-pill div[style*="Courier"] {
+            font-family: var(--font-mono) !important; font-size: 15px !important; font-weight: 400 !important; letter-spacing: 1px !important;
+        }
+        .weapon-code-pill { font-family: var(--font-mono) !important; font-size: 13px !important; font-weight: 400 !important; letter-spacing: 1px !important; }
+
+        /* Contadores (visualizações, votos) — 12 px, cinza legível */
+        .weapon-header-right > span[style], .vote-counter {
+            font-family: var(--font-mono) !important; font-size: 12px !important; font-weight: 400 !important; color: var(--t-muted) !important; text-transform: uppercase !important;
+        }
+
+        /* Nome do criador (aba PRO) — destaque como o nome da arma */
+        #weapons-list h2 { font-family: 'Teko', sans-serif !important; text-transform: uppercase !important; }
+
+        /* Botões — Outfit em MAIÚSCULAS, peso real */
+        .vote-btn, .share-btn, .recoil-btn, .video-preview-btn, .btn-clear-search,
+        .nav-actions a.nav-link-item[target="_blank"], .nav-actions .btn-support {
+            font-family: 'Outfit', sans-serif !important; font-size: 12px !important; font-weight: 700 !important;
+            letter-spacing: 0.8px !important; text-transform: uppercase !important;
+        }
+        .sidebar-section a[style], .sidebar-section button[style] {
+            font-family: 'Outfit', sans-serif !important; font-size: 12px !important; font-weight: 600 !important;
+            letter-spacing: 0.8px !important; text-transform: uppercase !important;
+        }
+
+        /* Texto corrido — caixa normal, um pouco maior e mais claro */
+        .page-header p { font-size: 15px !important; line-height: 1.65 !important; color: #a3acb9 !important; }
+        .sidebar-section p[style] { font-size: 12px !important; }
+        .last-updated { font-size: 12px !important; font-weight: 600 !important; letter-spacing: 0.6px !important; text-transform: uppercase !important; }
+
+        /* Busca */
+        .search-box input { font-size: 14px !important; letter-spacing: 1px !important; text-transform: uppercase; }
+        .search-box input::placeholder { text-transform: uppercase; }
+
+        @media (max-width: 768px) {
+            .sidebar-section-title, .section-title, .type-group-title small,
+            .tag-playstyle, .game-badge, .weapon-category-label, .attachment-pill > span,
+            .weapon-header-right > span[style], .vote-counter, .sidebar-badge,
+            .vote-btn, .share-btn, .recoil-btn, .video-preview-btn, .btn-clear-search,
+            .nav-actions a.nav-link-item[target="_blank"], .nav-actions .btn-support, .last-updated { font-size: 12px !important; }
+            .game-tab-btn { font-size: 12px !important; }
+            .search-box input { font-size: 16px !important; }
+            /* No celular o espaço é curto: menos espaçamento entre letras para não quebrar linha */
+            .tag-playstyle { letter-spacing: 0.5px !important; padding-left: 6px !important; padding-right: 6px !important; }
+            .weapon-category-label { letter-spacing: 0.8px !important; }
+            .nav-actions a.nav-link-item[target="_blank"], .nav-actions .btn-support { letter-spacing: 0.3px !important; word-spacing: 2px !important; white-space: nowrap !important; }
+        }
 </style>
     <script src="html2canvas.min.js"></script>
 </head>
