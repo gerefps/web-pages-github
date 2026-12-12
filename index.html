@@ -1457,6 +1457,65 @@
             box-shadow: 0 0 0 1px rgba(0, 210, 255, 0.12), 0 10px 30px rgba(0, 150, 255, 0.10);
         }
         @media (max-width: 768px) { .rank-top { font-size: 17px; padding: 3px 7px 1px; } }
+
+        /* Busca por nome da arma */
+        .search-box { position: relative; margin: -8px 0 20px; max-width: 420px; }
+        .search-box > .ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #6e7681; pointer-events: none; z-index: 1; width: 16px; height: 16px; }
+        .search-box input {
+            width: 100%; box-sizing: border-box; padding: 11px 40px 11px 40px;
+            background: rgba(6, 12, 26, 0.6); border: 1px solid rgba(0, 210, 255, 0.18); border-radius: 6px;
+            color: #fff; font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.5px;
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); transition: border-color .2s, box-shadow .2s;
+        }
+        .search-box input::placeholder { color: #6e7681; }
+        .search-box input:focus { outline: none; border-color: #00d2ff; box-shadow: 0 0 10px rgba(0, 210, 255, 0.2); }
+        .search-box input::-webkit-search-cancel-button { display: none; }
+        .search-clear {
+            position: absolute; right: 8px; top: 50%; transform: translateY(-50%); display: none;
+            background: none; border: none; color: #8b949e; cursor: pointer; padding: 0; line-height: 0; z-index: 1;
+            width: 32px; height: 32px; align-items: center; justify-content: center;
+        }
+        .search-clear .ico { width: 16px; height: 16px; }
+        .search-clear:hover { color: #fff; }
+        .search-box.has-text .search-clear { display: flex; }
+        @media (max-width: 768px) { .search-box { max-width: none; margin-top: -12px; } .search-box input { font-size: 16px; } }
+        .empty-state .btn-clear-search {
+            margin-top: 14px; padding: 8px 16px; background: rgba(0, 210, 255, 0.08); border: 1px solid rgba(0, 210, 255, 0.35);
+            border-radius: 6px; color: #00d2ff; font-family: var(--font-mono); font-size: 13px; cursor: pointer;
+        }
+
+        /* Compartilhar classe */
+        .share-btn {
+            padding: 8px 12px; background: rgba(0, 210, 255, 0.06); border: 1px solid rgba(0, 210, 255, 0.25); border-radius: 6px;
+            color: #00d2ff; font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer;
+            transition: all 0.2s; letter-spacing: 0.5px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .share-btn:hover { background: rgba(0, 210, 255, 0.14); }
+        .share-btn.done { color: #3fb950; border-color: #3fb950; background: rgba(63, 185, 80, 0.12); }
+
+        /* Classe aberta por link direto */
+        @keyframes link-destaque {
+            0%, 100% { box-shadow: 0 0 0 1px rgba(0, 210, 255, 0.12); }
+            30% { box-shadow: 0 0 0 2px #00d2ff, 0 0 28px rgba(0, 210, 255, 0.45); }
+        }
+        .weapon-accordion.link-alvo { animation: link-destaque 1.6s ease-in-out 2; }
+
+        /* Blocos por tipo na lista "Todos" (cada tipo tem seu TOP 1-3) */
+        .type-group-title {
+            display: flex; align-items: baseline; gap: 12px; margin: 18px 0 2px; padding-bottom: 8px;
+            border-bottom: 1px solid rgba(0, 210, 255, 0.18);
+        }
+        .type-group-title:first-child { margin-top: 0; }
+        .type-group-title span {
+            font-family: 'Teko', sans-serif; font-size: 26px; font-weight: 600; line-height: 1; letter-spacing: 0.04em;
+            text-transform: uppercase; color: #fff;
+        }
+        .type-group-title span::before {
+            content: ''; display: inline-block; width: 4px; height: 0.8em; margin-right: 10px; border-radius: 2px;
+            background: #00d2ff; box-shadow: 0 0 10px rgba(0, 210, 255, 0.6); vertical-align: -0.05em;
+        }
+        .type-group-title small { color: #6e7681; font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+        @media (max-width: 768px) { .type-group-title span { font-size: 23px; } }
 </style>
     <script src="html2canvas.min.js"></script>
 </head>
@@ -1578,6 +1637,12 @@
                 <button onclick="document.getElementById('meta-banner').style.display='none'" style="background: none; border: none; color: #6e7681; cursor: pointer; font-size: 18px; line-height: 1; padding: 0;">×</button>
             </div>
 
+            <div class="search-box" id="searchBox">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" id="searchInput" placeholder="Buscar arma (ex.: AXION)" aria-label="Buscar arma pelo nome" autocomplete="off" spellcheck="false">
+                <button type="button" class="search-clear" id="searchClear" aria-label="Limpar busca"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+            </div>
+
             <h3 class="section-title" id="section-title">TODAS AS ARMAS</h3>
             
             <div class="weapons-list" id="weapons-list">
@@ -1655,12 +1720,119 @@
             // Posição escolhida no painel do Mestre (TOP 1, 2 ou 3); 99 = sem posição
             const topOf = w => { const n = Number(w.rankTop); return n >= 1 && n <= 3 ? n : 99; };
             const gameOrder = w => ((w.game || 'BO7').toUpperCase() === 'MW4' ? 1 : 0);
+            // O TOP é por tipo (e por jogo): cada tipo tem seu TOP 1, 2 e 3. "Meta Absoluto" antigo conta como Longo Alcance.
+            const TYPE_ORDER = ['Longo Alcance', 'Curto Alcance', 'Atirador de Elite', 'Fuzil de Atirador'];
+            const typeOfW = w => {
+                const bw = baseWeaponsList.find(b => b.id === w.baseWeaponId) || {};
+                const p = w.playstyle || bw.playstyle || 'Longo Alcance';
+                return p === 'Meta Absoluto' ? 'Longo Alcance' : p;
+            };
+            const typeRank = t => { const i = TYPE_ORDER.indexOf(t); return i < 0 ? TYPE_ORDER.length : i; };
 
             let allWeapons = [];
             let baseWeaponsList = [];
             let allPros = [];
             let currentGame = 'ALL';
             let currentFilter = 'All';
+            let searchTerm = '';
+
+            // === LINK DIRETO, BUSCA E JOGO LEMBRADO ===
+            // Endereço público usado no link compartilhado (no Mestre local o endereço é localhost)
+            const SITE_URL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:'
+                ? 'https://warzonebrmetas.com.br/'
+                : location.origin + location.pathname;
+            // "mosin- nagant" -> "mosin-nagant"; "KG-7 VULCAN" -> "kg-7-vulcan"
+            const slugify = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '')
+                .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+            // Busca ignora acento, maiúscula, espaço e hífen: "mosin nagant" acha "mosin- nagant"
+            const searchKey = s => slugify(s).replace(/-/g, '');
+            const nameOf = w => w.weaponName || w.name || '';
+            const GAME_KEY = 'wbm_jogo';
+            const savedGame = (() => { try { return localStorage.getItem(GAME_KEY); } catch (e) { return null; } })();
+            function setGame(game, persist) {
+                if (!['ALL', 'BO7', 'MW4'].includes(game)) game = 'ALL';
+                currentGame = game;
+                document.querySelectorAll('.game-tab-btn').forEach(t => t.classList.toggle('active', t.dataset.game === game));
+                if (persist) { try { localStorage.setItem(GAME_KEY, game); } catch (e) {} }
+            }
+            function setFilter(filterValue) {
+                currentFilter = filterValue;
+                document.querySelectorAll('.sidebar-link, .filter-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll(`[data-filter="${filterValue}"]`).forEach(el => el.classList.add('active'));
+                const box = document.getElementById('searchBox');
+                if (box) box.style.display = filterValue === 'CardsMeta' ? 'none' : '';
+            }
+            function setSearch(value) {
+                searchTerm = value || '';
+                const input = document.getElementById('searchInput');
+                if (input && input.value !== searchTerm) input.value = searchTerm;
+                const box = document.getElementById('searchBox');
+                if (box) box.classList.toggle('has-text', !!searchTerm);
+            }
+            const matchesSearch = (...fields) => {
+                const q = searchKey(searchTerm);
+                return !q || fields.some(f => searchKey(f).includes(q));
+            };
+            function emptyHtml(msg) {
+                const hint = searchTerm || currentFilter !== 'All' || currentGame !== 'ALL'
+                    ? '<br><button type="button" class="btn-clear-search" data-clear-search>Limpar busca e filtros</button>' : '';
+                return `<div class="empty-state">${msg}${hint}</div>`;
+            }
+            // Atualiza a barra de endereço sem criar histórico (abrir classe = link dela)
+            function setUrlHash(slug) {
+                try { history.replaceState(null, '', slug ? '#' + slug : location.pathname + location.search); } catch (e) {}
+            }
+            function openFromHash() {
+                const slug = decodeURIComponent((location.hash || '').slice(1)).toLowerCase();
+                if (!slug) return false;
+                const w = allWeapons.find(x => x._slug === slug);
+                if (!w) return false;
+                // Mostra a classe mesmo que o visitante esteja em outro jogo, filtro ou busca
+                const g = (w.game || 'BO7').toUpperCase();
+                if (currentGame !== 'ALL' && currentGame !== g) setGame(g, false);
+                setFilter('All');
+                setSearch('');
+                updateSectionTitle('All');
+                renderWeapons('All');
+                const row = document.querySelector(`.weapon-accordion[data-slug="${slug}"]`);
+                if (!row) return false;
+                if (!row.classList.contains('open')) {
+                    row.classList.add('open');
+                    if (w.id) trackView(w.id);
+                }
+                row.classList.remove('link-alvo'); void row.offsetWidth; row.classList.add('link-alvo');
+                const nav = document.querySelector('.top-nav, .navbar');
+                const navH = nav && getComputedStyle(nav).position !== 'static' ? nav.getBoundingClientRect().height : 0;
+                const y = row.getBoundingClientRect().top + window.scrollY - navH - 12;
+                window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+                return true;
+            }
+            async function shareWeapon(w, btn) {
+                const url = SITE_URL.replace(/#.*$/, '') + '#' + w._slug;
+                const title = `${nameOf(w).toUpperCase()} — Warzone BR Metas`;
+                const label = btn.querySelector('span');
+                const done = txt => {
+                    btn.classList.add('done'); label.textContent = txt;
+                    setTimeout(() => { btn.classList.remove('done'); label.textContent = 'Compartilhar'; }, 2000);
+                };
+                // Celular: menu nativo (WhatsApp, Instagram...). Computador: copia o link.
+                const touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+                if (touch && navigator.share) {
+                    try { await navigator.share({ title, text: `Classe ${nameOf(w).toUpperCase()}${w.code ? ' — código ' + w.code : ''}`, url }); return; }
+                    catch (e) { if (e && e.name === 'AbortError') return; }
+                }
+                try {
+                    await navigator.clipboard.writeText(url);
+                    done('Link copiado!');
+                } catch (e) {
+                    const ta = document.createElement('textarea');
+                    ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+                    document.body.appendChild(ta); ta.select();
+                    let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {}
+                    ta.remove();
+                    if (ok) done('Link copiado!'); else window.prompt('Copie o link da classe:', url);
+                }
+            }
 
             // Initialize Firestore for engagement tracking safely
             let db = null;
@@ -1742,6 +1914,17 @@
                     (topOf(a) < 99 ? gameOrder(a) - gameOrder(b) : 0) ||
                     ((b.votos || 0) - (a.votos || 0)));
 
+                // Endereço de cada classe (#axion). Nome repetido em outro jogo ganha o jogo no fim (#mxr-17-mw4).
+                const usedSlugs = new Set();
+                [...allWeapons].sort((a, b) => String(a.id).localeCompare(String(b.id))).forEach(w => {
+                    let s = slugify(nameOf(w)) || 'classe';
+                    if (usedSlugs.has(s)) s += '-' + (w.game || 'BO7').toLowerCase();
+                    let n = 2, base = s;
+                    while (usedSlugs.has(s)) s = base + '-' + n++;
+                    usedSlugs.add(s);
+                    w._slug = s;
+                });
+
                 // Data real da última atualização publicada (manifest.json do "Exportar p/ GitHub").
                 // Antes mostrava a data de hoje sempre, mesmo sem atualização.
                 (async () => {
@@ -1784,7 +1967,11 @@
                     document.getElementById('meta-banner').style.display = 'flex';
                 }
 
-                renderWeapons('All');
+                // Último jogo escolhido pelo visitante; o link direto de uma classe tem prioridade
+                if (savedGame) setGame(savedGame, false);
+                updateSectionTitle('All');
+                if (!openFromHash()) renderWeapons('All');
+                window.addEventListener('hashchange', () => openFromHash());
 
             } catch (err) {
                 console.error("Erro ao carregar meta:", err);
@@ -1816,10 +2003,8 @@
             const gameTabs = document.querySelectorAll('.game-tab-btn');
             gameTabs.forEach(tab => {
                 tab.addEventListener('click', (e) => {
-                    gameTabs.forEach(t => t.classList.remove('active'));
-                    const btn = e.currentTarget;
-                    btn.classList.add('active');
-                    currentGame = btn.dataset.game;
+                    setGame(e.currentTarget.dataset.game, true);
+                    setUrlHash('');
                     updateSectionTitle(currentFilter);
                     renderWeapons(currentFilter);
                 });
@@ -1829,20 +2014,34 @@
             function setupFilter(elements) {
                 elements.forEach(btn => {
                     btn.addEventListener('click', (e) => {
-                        // Clear all active states
-                        document.querySelectorAll('.sidebar-link').forEach(b => b.classList.remove('active'));
-                        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-
-                        // Find matching elements and activate them
-                        const filterValue = e.currentTarget.dataset.filter;
-                        currentFilter = filterValue;
-                        document.querySelectorAll(`[data-filter="${filterValue}"]`).forEach(el => el.classList.add('active'));
-
+                        setFilter(e.currentTarget.dataset.filter);
+                        setUrlHash('');
                         updateSectionTitle(currentFilter);
                         renderWeapons(currentFilter);
                     });
                 });
             }
+
+            // === BUSCA ===
+            (() => {
+                const input = document.getElementById('searchInput');
+                const clear = document.getElementById('searchClear');
+                if (!input) return;
+                let t = null;
+                input.addEventListener('input', () => {
+                    clearTimeout(t);
+                    t = setTimeout(() => { setSearch(input.value); setUrlHash(''); renderWeapons(currentFilter); }, 120);
+                });
+                input.addEventListener('keydown', e => {
+                    if (e.key === 'Escape' && input.value) { setSearch(''); renderWeapons(currentFilter); }
+                });
+                clear.addEventListener('click', () => { setSearch(''); renderWeapons(currentFilter); input.focus(); });
+                document.getElementById('weapons-list').addEventListener('click', e => {
+                    if (!e.target.closest('[data-clear-search]')) return;
+                    setSearch(''); setFilter('All'); setGame('ALL', true);
+                    updateSectionTitle('All'); renderWeapons('All');
+                });
+            })();
 
             setupFilter(document.querySelectorAll('.sidebar-link[data-filter]'));
             setupFilter(document.querySelectorAll('.filter-btn'));
@@ -2015,12 +2214,13 @@
 
 // PRO CREATORS
                 if (filter === 'PRO') {
-                    const filteredPros = currentGame === 'ALL'
+                    const filteredPros = (currentGame === 'ALL'
                         ? allPros
-                        : allPros.filter(p => (p.game || 'BO7') === currentGame);
+                        : allPros.filter(p => (p.game || 'BO7') === currentGame))
+                        .filter(p => matchesSearch(nameOf(p), p.proName));
 
                     if (filteredPros.length === 0) {
-                        list.innerHTML = '<div class="empty-state">Nenhum criador encontrado para este filtro.</div>';
+                        list.innerHTML = emptyHtml(searchTerm ? `Nenhuma classe de criador com "${searchTerm.replace(/[<>&"]/g, '')}".` : 'Nenhum criador encontrado para este filtro.');
                         return;
                     }
 
@@ -2174,23 +2374,41 @@
                     ? allWeapons
                     : allWeapons.filter(w => (w.game || 'BO7') === currentGame);
 
-                const filtered = filter === 'All' 
-                    ? byGame 
+                const filtered = (filter === 'All'
+                    ? byGame
                     : byGame.filter(w => {
                         const baseW = baseWeaponsList.find(b => b.id === w.baseWeaponId) || {};
                         const playstyle = w.playstyle || baseW.playstyle || 'Longo Alcance';
                         const isAbsoluteMeta = w.absoluteMeta === true || playstyle === 'Meta Absoluto';
-                        
+
                         if (filter === 'Meta Absoluto') return isAbsoluteMeta;
                         else return playstyle === filter && playstyle !== 'Meta Absoluto';
-                    });
+                    }))
+                    .filter(w => matchesSearch(nameOf(w), w.name));
 
                 if (filtered.length === 0) {
-                    list.innerHTML = '<div class="empty-state">Nenhuma arma encontrada para este filtro.</div>';
+                    list.innerHTML = emptyHtml(searchTerm ? `Nenhuma arma com "${searchTerm.replace(/[<>&"]/g, '')}" neste filtro.` : 'Nenhuma arma encontrada para este filtro.');
                     return;
                 }
 
-                filtered.forEach(w => {
+                // "Todos" e "Meta Absoluto" misturam tipos: agrupa por tipo, cada bloco com seu TOP 1-3 primeiro
+                const groupByType = (filter === 'All' || filter === 'Meta Absoluto');
+                const ordered = groupByType
+                    ? [...filtered].map((w, i) => ({ w, i })).sort((a, b) =>
+                        (typeRank(typeOfW(a.w)) - typeRank(typeOfW(b.w))) || typeOfW(a.w).localeCompare(typeOfW(b.w)) || (a.i - b.i)).map(x => x.w)
+                    : filtered;
+                const typeCount = {};
+                ordered.forEach(w => { const t = typeOfW(w); typeCount[t] = (typeCount[t] || 0) + 1; });
+                let lastType = null;
+
+                ordered.forEach(w => {
+                    if (groupByType && typeOfW(w) !== lastType) {
+                        lastType = typeOfW(w);
+                        const head = document.createElement('div');
+                        head.className = 'type-group-title';
+                        head.innerHTML = `<span>${lastType}</span><small>${typeCount[lastType]} ${typeCount[lastType] === 1 ? 'classe' : 'classes'}</small>`;
+                        list.appendChild(head);
+                    }
                     const baseW = baseWeaponsList.find(b => b.id === w.baseWeaponId) || {};
                     const imgSrc = w.image || baseW.image || 'https://via.placeholder.com/300x150/161b22/8b949e?text=Sem+Imagem';
                     const category = normCategory(baseW.category || w.category);
@@ -2239,6 +2457,7 @@
 
                     const row = document.createElement('div');
                     row.className = 'weapon-accordion' + (topOf(w) < 99 ? ' is-top' : '');
+                    if (w._slug) row.dataset.slug = w._slug;
                     row.style.setProperty('--dynamic-color', topOf(w) < 99 ? '#00d2ff' : borderColor);
                     row.style.setProperty('--dynamic-color-glow', borderColor + '40');
                     row.innerHTML = `
@@ -2268,7 +2487,7 @@
                             </div>
                         </div>
                         <div class="accordion-body">
-                            <div class="attachments-grid">${attachmentsHtml}<div style="background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.2) 100%); border: 1px solid rgba(0,210,255,0.15); padding: 12px 16px; border-radius: 8px; display: flex; align-items: center; gap: 10px;"><button class="vote-btn" data-weapon-id="${w.id}" style="flex: 1; padding: 8px 12px; background: rgba(0,210,255,0.06); border: 1px solid rgba(0,210,255,0.25); border-radius: 6px; color: #00d2ff; font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px; white-space: nowrap;">${hasVoted(w.id) ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Aprovado!' : '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg> Aprovar esta classe'}</button><span class="vote-counter" style="color: #6e7681; font-size: 11px; font-family: var(--font-mono); white-space: nowrap;">${w.votos || 0} votos</span></div></div>
+                            <div class="attachments-grid">${attachmentsHtml}<div style="background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.2) 100%); border: 1px solid rgba(0,210,255,0.15); padding: 12px 16px; border-radius: 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;"><button class="vote-btn" data-weapon-id="${w.id}" style="flex: 1; padding: 8px 12px; background: rgba(0,210,255,0.06); border: 1px solid rgba(0,210,255,0.25); border-radius: 6px; color: #00d2ff; font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px; white-space: nowrap;">${hasVoted(w.id) ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Aprovado!' : '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg> Aprovar esta classe'}</button><span class="vote-counter" style="color: #6e7681; font-size: 11px; font-family: var(--font-mono); white-space: nowrap;">${w.votos || 0} votos</span>${w._slug ? `<button type="button" class="share-btn" title="Compartilhar o link desta classe"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartilhar</span></button>` : ''}</div></div>
                             <div class="weapon-image">
                                 <img loading="lazy" decoding="async" src="${imgSrc}" alt="${w.name}" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x150/161b22/8b949e?text=Arma';">
                                 
@@ -2295,7 +2514,15 @@
                         const wasOpen = row.classList.contains('open');
                         row.classList.toggle('open');
                         if (!wasOpen && w.id) trackView(w.id);
+                        // Barra de endereço passa a ser o link da classe aberta
+                        if (!wasOpen && w._slug) setUrlHash(w._slug);
+                        else if (wasOpen && location.hash === '#' + w._slug) setUrlHash('');
                     });
+
+                    const shareBtn = row.querySelector('.share-btn');
+                    if (shareBtn) {
+                        shareBtn.addEventListener('click', (e) => { e.stopPropagation(); shareWeapon(w, shareBtn); });
+                    }
 
                     // Vote button handler
                     const voteBtn = row.querySelector('.vote-btn');
