@@ -8,6 +8,8 @@
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#050a12">
     <link rel="stylesheet" href="style.css?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href='fonts.css' rel='stylesheet'>
     <!-- Firebase SDK Compat (defer for instant non-blocking render) -->
     <script defer src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
@@ -1598,14 +1600,416 @@
             .weapon-category-label { letter-spacing: 0.8px !important; }
             .nav-actions a.nav-link-item[target="_blank"], .nav-actions .btn-support { letter-spacing: 0.3px !important; word-spacing: 2px !important; white-space: nowrap !important; }
         }
+
+        /* ===== LAYOUT HUB =====
+           Estrutura nova: uma navegação, topo com palco, barra de metas única, Sobre o Gere e rodapé.
+           A barra lateral saiu (repetia os filtros). Personagens entram depois no palco do topo. */
+        :root {
+            --hub-cyan: #00d2ff; --hub-blue: #2f6bff; --hub-violet: #7b5cff;
+            --hub-line: rgba(120, 170, 255, 0.12); --nav-h: 62px;
+        }
+
+        /* Fundo: sai o mármore, entra escuro com brilhos azuis */
+        body::before {
+            background:
+                radial-gradient(900px 560px at 80% 6%, rgba(47, 107, 255, 0.20), transparent 62%),
+                radial-gradient(700px 480px at 6% 0%, rgba(0, 210, 255, 0.13), transparent 60%),
+                radial-gradient(900px 640px at 50% 105%, rgba(123, 92, 255, 0.08), transparent 65%),
+                #050a12 !important;
+        }
+        body::after { display: none; }
+
+        .hub-container { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+
+        /* ---------- Navegação ---------- */
+        .top-nav { padding: 12px 32px; background: rgba(5, 10, 18, 0.78); border-bottom: 1px solid var(--hub-line); }
+        .top-nav .brand { font-size: 28px; gap: 10px; }
+        .brand-mark {
+            width: 32px; height: 32px; display: inline-grid; place-items: center; border-radius: 9px;
+            color: var(--hub-cyan); background: rgba(0, 210, 255, 0.08); border: 1px solid rgba(0, 210, 255, 0.4);
+            box-shadow: 0 0 18px rgba(0, 210, 255, 0.25); text-shadow: none;
+        }
+        .brand-mark .ico { width: 18px; height: 18px; }
+        .top-nav .brand > .brand-mark + * { margin-left: 0; }
+        .hub-links { display: flex; gap: 2px; margin: 0 auto 0 36px; }
+        .hub-links button, .footer-links button, .footer-links a {
+            background: none; border: 0; cursor: pointer; text-decoration: none;
+            font-family: var(--font-mono); font-size: 13px; font-weight: 400; letter-spacing: 1px; text-transform: uppercase;
+            color: #8b949e; padding: 9px 14px; border-radius: 6px; position: relative; transition: color .2s, background .2s;
+        }
+        .hub-links button:hover, .footer-links button:hover, .footer-links a:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+        .hub-links button.is-active { color: #fff; }
+        .hub-links button.is-active::after {
+            content: ''; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 2px; border-radius: 2px;
+            background: linear-gradient(90deg, var(--hub-cyan), var(--hub-blue));
+        }
+        body.user-is-pro .hub-links, body.user-is-pro .brand-mark { display: none; } /* no Mestre o menu já é largo */
+
+        /* ---------- Topo (hero) ---------- */
+        .hub-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--hub-line); }
+        .hub-hero::before {
+            content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.55;
+            background-image: linear-gradient(var(--hub-line) 1px, transparent 1px), linear-gradient(90deg, var(--hub-line) 1px, transparent 1px);
+            background-size: 56px 56px;
+            -webkit-mask-image: radial-gradient(ellipse 65% 85% at 72% 42%, #000 15%, transparent 75%);
+            mask-image: radial-gradient(ellipse 65% 85% at 72% 42%, #000 15%, transparent 75%);
+        }
+        .hero-inner {
+            position: relative; max-width: 1240px; margin: 0 auto; padding: 56px 32px 60px;
+            display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 32px; align-items: center; min-height: 540px; box-sizing: border-box;
+        }
+        .hero-eyebrow {
+            display: flex; align-items: center; gap: 10px;
+            font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: 3px; text-transform: uppercase; color: var(--hub-cyan);
+        }
+        .hero-eyebrow::before { content: ''; width: 28px; height: 1px; background: linear-gradient(90deg, var(--hub-cyan), transparent); }
+        .hero-title {
+            font-family: 'Teko', sans-serif; font-weight: 700; text-transform: uppercase; color: #fff;
+            font-size: clamp(56px, 6.2vw, 92px); line-height: 0.9; letter-spacing: 0.5px; margin: 16px 0 18px;
+        }
+        .hero-title span, .about-text h2 span {
+            background: linear-gradient(90deg, #00d2ff 0%, #2f6bff 62%, #7b5cff 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            filter: drop-shadow(0 0 22px rgba(0, 210, 255, 0.25));
+        }
+        .hero-sub { font-size: 17px; line-height: 1.65; color: #a3acb9; max-width: 520px; margin: 0 0 28px; }
+        .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+        .btn-hub {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 50px; padding: 0 26px; box-sizing: border-box;
+            border-radius: 999px; border: 1px solid transparent; cursor: pointer; text-decoration: none; white-space: nowrap;
+            font-family: 'Outfit', sans-serif !important; font-weight: 700 !important; font-size: 14px !important; letter-spacing: 1px !important; text-transform: uppercase !important;
+            transition: transform .2s, box-shadow .2s, background .2s, border-color .2s;
+        }
+        .btn-hub .ico { width: 18px; height: 18px; }
+        .btn-hub--primary { background: linear-gradient(90deg, #00d2ff, #2f6bff); color: #03101d; box-shadow: 0 10px 30px -8px rgba(0, 210, 255, 0.55); }
+        .btn-hub--primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px -8px rgba(0, 210, 255, 0.75); }
+        .btn-hub--ghost { background: rgba(255, 255, 255, 0.03); color: #fff; border-color: rgba(0, 210, 255, 0.35); }
+        .btn-hub--ghost:hover { background: rgba(0, 210, 255, 0.1); border-color: var(--hub-cyan); }
+        .btn-hub:focus-visible, .hub-links button:focus-visible { outline: 2px solid var(--hub-cyan); outline-offset: 3px; }
+
+        .hero-stats { display: flex; margin-top: 36px; }
+        .hero-stat { display: flex; align-items: center; gap: 12px; padding: 0 22px; border-left: 1px solid var(--hub-line); }
+        .hero-stat:first-child { padding-left: 0; border-left: 0; }
+        .hero-stat .ico-box {
+            width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; flex-shrink: 0;
+            color: var(--hub-cyan); background: rgba(0, 210, 255, 0.08); border: 1px solid rgba(0, 210, 255, 0.25);
+        }
+        .hero-stat .ico-box .ico { width: 20px; height: 20px; }
+        .hero-stat strong { display: block; font-family: 'Teko', sans-serif; font-weight: 600; font-size: 32px; line-height: 0.9; color: #fff; }
+        .hero-stat small { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--t-muted, #8b949e); }
+        .hero-updated { margin-top: 22px; }
+
+        /* Palco: pedestal, brilho e cartões flutuando */
+        .hero-stage { position: relative; height: 620px; perspective: 1400px; }
+        .stage-glow {
+            position: absolute; left: 50%; top: 45%; width: 440px; height: 440px; transform: translate(-50%, -50%); border-radius: 50%;
+            background: radial-gradient(circle, rgba(47, 107, 255, 0.34), rgba(0, 210, 255, 0.12) 42%, transparent 70%); filter: blur(8px);
+        }
+        .stage-pedestal { position: absolute; left: 50%; bottom: 30px; width: 380px; height: 100px; transform: translateX(-50%); }
+        .stage-pedestal span, .about-pedestal span { position: absolute; left: 50%; border-radius: 50%; transform: translateX(-50%); }
+        .stage-pedestal span:nth-child(1) { bottom: 0; width: 380px; height: 74px; background: radial-gradient(ellipse at center, rgba(0, 210, 255, 0.32), transparent 70%); }
+        .stage-pedestal span:nth-child(2) {
+            bottom: 18px; width: 310px; height: 58px; border: 2px solid rgba(0, 210, 255, 0.75);
+            background: linear-gradient(180deg, rgba(12, 28, 58, 0.95), rgba(5, 10, 18, 0.98));
+            box-shadow: 0 0 32px rgba(0, 210, 255, 0.55), inset 0 0 26px rgba(0, 210, 255, 0.35);
+        }
+        .stage-pedestal span:nth-child(3) {
+            bottom: 36px; width: 230px; height: 38px; border: 1px solid rgba(123, 92, 255, 0.7);
+            box-shadow: 0 0 22px rgba(123, 92, 255, 0.55); animation: hub-ring 3.2s ease-in-out infinite;
+        }
+        .stage-cards {
+            position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .35s ease-out;
+            transform: rotateX(calc(var(--my, 0) * -7deg)) rotateY(calc(var(--mx, 0) * 9deg));
+        }
+        /* Cards dos Metas no palco: o mesmo card da aba Cards, em tamanho reduzido */
+        .hero-card {
+            position: absolute; left: 50%; top: 0; width: 390px; z-index: 1;
+            transform-origin: top center; transform: translateX(-50%) translateY(40px) scale(0.5);
+            opacity: 0; visibility: hidden; pointer-events: none;
+            transition: transform .8s cubic-bezier(.2, .8, .2, 1), opacity .6s ease, filter .6s ease, visibility 0s linear .8s;
+        }
+        .hero-card.is-main, .hero-card.is-left, .hero-card.is-right { visibility: visible; pointer-events: auto; cursor: pointer; transition-delay: 0s; }
+        .hero-card.is-main { z-index: 3; opacity: 1; transform: translateX(-50%) scale(0.8); }
+        .hero-card.is-left  { z-index: 2; opacity: 0.8; filter: brightness(0.5) saturate(0.8); transform: translateX(calc(-50% - 185px)) translateY(64px) rotateY(26deg) scale(0.6); }
+        .hero-card.is-right { z-index: 2; opacity: 0.8; filter: brightness(0.5) saturate(0.8); transform: translateX(calc(-50% + 185px)) translateY(64px) rotateY(-26deg) scale(0.6); }
+        .hero-card.is-left:hover, .hero-card.is-right:hover { filter: brightness(0.8); }
+        .hero-card.is-main:focus-visible { outline: none; }
+        .hero-card.is-main:focus-visible .meta-card { border-color: #fff; }
+        .hero-card-float { animation: hub-float 6s ease-in-out infinite; }
+        .hero-card.is-left .hero-card-float { animation-delay: -2s; }
+        .hero-card.is-right .hero-card-float { animation-delay: -4s; }
+        .hero-card .meta-card { box-shadow: 0 0 34px rgba(0, 210, 255, 0.3), inset 0 0 30px rgba(0, 210, 255, 0.08), 0 30px 60px rgba(0, 0, 0, 0.85); }
+
+        .stage-controls {
+            position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); z-index: 4;
+            display: flex; align-items: center; gap: 10px; white-space: nowrap;
+        }
+        .stage-arrow {
+            width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+            background: rgba(6, 12, 24, 0.8); border: 1px solid rgba(0, 210, 255, 0.4); color: var(--hub-cyan); cursor: pointer;
+            transition: background .2s, border-color .2s;
+        }
+        .stage-arrow:hover { background: rgba(0, 210, 255, 0.14); border-color: var(--hub-cyan); }
+        .stage-arrow .ico { width: 18px; height: 18px; }
+        .stage-count { min-width: 56px; text-align: center; font-family: var(--font-mono); font-size: 12px; letter-spacing: 1.2px; color: #8b949e; }
+        .stage-all {
+            margin-left: 6px; height: 38px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+            background: transparent; border: 1px solid rgba(0, 210, 255, 0.4); color: var(--hub-cyan);
+            font-family: var(--font-mono); font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase;
+        }
+        .stage-all:hover { background: rgba(0, 210, 255, 0.12); }
+        .stage-bits span {
+            position: absolute; width: 10px; height: 10px; border-radius: 3px; opacity: 0.8;
+            background: linear-gradient(135deg, rgba(0, 210, 255, 0.9), rgba(47, 107, 255, 0.5));
+            box-shadow: 0 0 14px rgba(0, 210, 255, 0.7); animation: hub-float 7s ease-in-out infinite;
+        }
+        .stage-bits span:nth-child(1) { left: 12%; top: 10%; animation-delay: -1s; }
+        .stage-bits span:nth-child(2) { right: 10%; top: 6%; width: 14px; height: 14px; animation-delay: -3s; }
+        .stage-bits span:nth-child(3) { left: 4%; bottom: 30%; width: 7px; height: 7px; animation-delay: -5s; }
+        .stage-bits span:nth-child(4) { right: 4%; bottom: 36%; animation-delay: -2s; background: linear-gradient(135deg, rgba(123, 92, 255, 0.9), rgba(47, 107, 255, 0.4)); box-shadow: 0 0 14px rgba(123, 92, 255, 0.7); }
+        .stage-bits span:nth-child(5) { left: 30%; top: 2%; width: 6px; height: 6px; animation-delay: -4s; }
+        .stage-bits span:nth-child(6) { right: 28%; bottom: 8%; width: 8px; height: 8px; animation-delay: -6s; }
+
+        @keyframes hub-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+        @keyframes hub-ring { 0%, 100% { opacity: 0.45; transform: translateX(-50%) scale(1); } 50% { opacity: 1; transform: translateX(-50%) scale(1.07); } }
+        @keyframes hub-shine { 0%, 62% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+
+        /* ---------- Metas: barra única (jogo + filtros + busca) ---------- */
+        .hub-metas { padding: 36px 0 70px; }
+        .hub-bar {
+            position: sticky; top: calc(var(--nav-h) + 10px); z-index: 50; margin-bottom: 22px; padding: 14px 16px;
+            background: rgba(6, 12, 24, 0.86); border: 1px solid var(--hub-line); border-radius: 16px;
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.8);
+            transition: transform .3s ease, opacity .3s ease;
+        }
+        .hub-bar.no-anim { transition: none !important; }
+        .hub-bar.is-away { transform: translateY(calc(-100% - var(--nav-h) - 20px)); opacity: 0; pointer-events: none; }
+        .hub-bar { display: grid; grid-template-columns: auto auto 1fr; grid-template-areas: "game cards search" "filters filters filters"; gap: 12px; align-items: center; }
+        .hub-bar #gameSelector { grid-area: game; }
+        .hub-bar .hub-cards-btn { grid-area: cards; justify-self: start; }
+        .hub-bar .search-box { grid-area: search; justify-self: end; width: 100%; max-width: 360px; margin: 0; }
+        .hub-bar #filters { grid-area: filters; }
+        .hub-filters { margin: 0 !important; padding: 0 !important; flex-wrap: wrap; overflow: visible; gap: 8px; }
+        .hub-filters .filter-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px; }
+        .hub-filters .filter-btn .ico { width: 15px; height: 15px; color: var(--hub-cyan); }
+        .hub-bar .filter-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px; }
+        .hub-bar .filter-btn .ico { width: 15px; height: 15px; color: var(--hub-cyan); }
+        .hub-cards-btn { border-color: rgba(0, 210, 255, 0.4) !important; color: #00d2ff !important; white-space: nowrap; }
+        .hub-cards-btn.active { background: rgba(0, 210, 255, 0.12) !important; }
+        .filter-count:empty { display: none; }
+        .filter-count {
+            font-family: var(--font-mono); font-size: 11px; line-height: 1; padding: 3px 7px; border-radius: 999px;
+            color: #03101d; background: var(--hub-cyan);
+        }
+
+        /* ---------- Sobre o Gere ---------- */
+        .hub-about {
+            padding: 80px 0; border-top: 1px solid var(--hub-line);
+            background: radial-gradient(600px 420px at 22% 55%, rgba(0, 210, 255, 0.10), transparent 70%);
+        }
+        .about-inner { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 48px; align-items: center; }
+        .about-art { position: relative; height: 430px; display: flex; justify-content: center; align-items: flex-end; }
+        .about-pedestal { position: absolute; left: 50%; bottom: 0; width: 320px; height: 80px; transform: translateX(-50%); }
+        .about-pedestal span:nth-child(1) { bottom: 0; width: 320px; height: 64px; background: radial-gradient(ellipse at center, rgba(0, 210, 255, 0.35), transparent 70%); }
+        .about-pedestal span:nth-child(2) { bottom: 14px; width: 250px; height: 44px; border: 2px solid rgba(0, 210, 255, 0.7); box-shadow: 0 0 28px rgba(0, 210, 255, 0.5), inset 0 0 20px rgba(0, 210, 255, 0.3); }
+        .about-art img { position: relative; height: 100%; width: auto; margin-bottom: 26px; filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.6)); animation: hub-float 7s ease-in-out infinite; }
+        .about-text h2 { font-family: 'Teko', sans-serif; font-weight: 700; font-size: 60px; line-height: 0.92; text-transform: uppercase; color: #fff; margin: 14px 0 18px; }
+        .about-text p { font-size: 16px; line-height: 1.7; color: #a3acb9; margin: 0 0 14px; max-width: 560px; }
+        .about-text .hero-ctas { margin-top: 26px; }
+
+        /* ---------- Rodapé ---------- */
+        .hub-footer { border-top: 1px solid var(--hub-line); padding: 28px 0 40px; background: rgba(3, 6, 12, 0.6); }
+        .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+        .footer-brand { font-family: 'Teko', sans-serif; font-weight: 700; font-size: 26px; color: #fff; text-decoration: none; letter-spacing: 1px; }
+        .footer-brand span { color: var(--hub-cyan); }
+        .footer-links { display: flex; flex-wrap: wrap; gap: 2px; }
+        .footer-legal { margin: 18px 0 0; font-size: 12px; line-height: 1.6; color: #6e7681; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-card-float, .stage-bits span, .stage-pedestal span, .about-art img { animation: none !important; }
+            .stage-cards, .hub-bar { transition: none !important; }
+            .hero-card { transition: opacity .5s ease, visibility 0s linear .5s !important; }
+            .hero-card.is-main, .hero-card.is-left, .hero-card.is-right { transition: opacity .5s ease !important; }
+        }
+
+        /* ---------- Tablet ---------- */
+        @media (max-width: 1100px) {
+            .hub-links { margin-left: 16px; }
+            .hub-links button { padding: 9px 10px; font-size: 12px; }
+        }
+        @media (max-width: 980px) {
+            .hub-links { display: none; }
+            .hero-inner { grid-template-columns: 1fr; min-height: 0; padding: 40px 24px 36px; gap: 12px; }
+            .hero-stage { height: 600px; max-width: 560px; width: 100%; margin: 0 auto; }
+            .about-inner { grid-template-columns: 1fr; gap: 12px; }
+            .about-art { height: 320px; }
+            .hero-sub { max-width: none; }
+        }
+
+        /* ---------- Celular ---------- */
+        @media (max-width: 768px) {
+            :root { --nav-h: 54px; }
+            .hub-container { padding: 0 16px; }
+            .top-nav { flex-wrap: nowrap; padding: 10px 14px; gap: 10px; }
+            .top-nav .brand { width: auto; font-size: 21px; justify-content: flex-start; flex-wrap: nowrap; white-space: nowrap; gap: 8px; }
+            .brand-mark { width: 28px; height: 28px; border-radius: 8px; }
+            .top-nav .brand { flex-shrink: 0; }
+            .top-nav .nav-actions { width: auto; min-width: 0; overflow-x: auto; padding: 0; justify-content: flex-start; margin-left: auto; }
+            .top-nav .nav-actions a.nav-link-item[target="_blank"] { display: none !important; } /* Instagram fica no Sobre e no rodapé */
+
+            .hero-inner { padding: 26px 16px 20px; }
+            .hero-title { font-size: 54px; margin: 12px 0 14px; }
+            .hero-sub { font-size: 15px; margin-bottom: 20px; }
+            .hero-ctas .btn-hub { flex: 1 1 0; height: 46px; padding: 0 16px; font-size: 13px !important; }
+            .hero-stats { margin-top: 24px; justify-content: space-between; }
+            .hero-stat { padding: 0 10px; gap: 8px; }
+            .hero-stat .ico-box { width: 34px; height: 34px; border-radius: 9px; }
+            .hero-stat .ico-box .ico { width: 16px; height: 16px; }
+            .hero-stat strong { font-size: 26px; }
+            .hero-stat small { font-size: 12px; letter-spacing: 0.4px; }
+            .filter-count { font-size: 12px; }
+            .hero-updated { margin-top: 16px; }
+
+            .hero-stage { height: 470px; margin-top: 10px; }
+            .hero-card.is-main { transform: translateX(-50%) scale(0.62); }
+            .hero-card.is-left  { transform: translateX(calc(-50% - 128px)) translateY(50px) rotateY(24deg) scale(0.45); }
+            .hero-card.is-right { transform: translateX(calc(-50% + 128px)) translateY(50px) rotateY(-24deg) scale(0.45); }
+            .stage-controls { bottom: 0; gap: 8px; }
+            .stage-all { padding: 0 12px; }
+            .stage-glow { width: 300px; height: 300px; }
+            .stage-pedestal { transform: translateX(-50%) scale(0.72); transform-origin: bottom center; bottom: 40px; }
+
+            .hub-metas { padding: 22px 0 50px; }
+            .hero-title { font-size: 48px; }
+            .hub-bar { position: static; padding: 12px; margin-bottom: 16px; }
+            .hub-bar { grid-template-columns: 1fr auto; grid-template-areas: "game game" "search cards" "filters filters"; gap: 10px; }
+            .hub-bar .search-box { max-width: none; justify-self: stretch; }
+            .hub-bar .hub-cards-btn { justify-self: end; height: 100%; }
+            .hub-bar .game-selector-container { display: flex; }
+            .hub-bar .game-tab-btn { flex: 1 1 0; justify-content: center; padding-left: 6px; padding-right: 6px; }
+            .hub-filters { flex-wrap: nowrap; overflow-x: auto; }
+
+            .hub-about { padding: 50px 0; }
+            .about-art { height: 280px; }
+            .about-pedestal { transform: translateX(-50%) scale(0.8); transform-origin: bottom center; }
+            .about-text h2 { font-size: 46px; }
+            .about-text p { font-size: 15px; }
+            .footer-row { flex-direction: column; align-items: flex-start; }
+        }
+        @media (max-width: 420px) {
+            .brand-mark { display: none; }
+            .top-nav .brand { font-size: 20px; }
+            .top-nav .btn-support { padding: 6px 10px !important; }
+        }
+
+        /* ---------- Classe aberta: rótulo pequeno em cima, nome forte embaixo, ícone e nível como no Card ---------- */
+        .cls-main { flex: 2; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+        .cls-atts { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+        .cls-att {
+            display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px 14px; border-radius: 10px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.2));
+            border: 1px solid rgba(255, 255, 255, 0.06); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .cls-att:hover { border-color: var(--dynamic-color, #00d2ff); box-shadow: 0 0 14px var(--dynamic-color-glow, rgba(0, 210, 255, 0.15)); }
+        .cls-att-ico {
+            flex: 0 0 46px; height: 46px; border-radius: 9px; display: flex; align-items: center; justify-content: center;
+            background: radial-gradient(circle at 50% 40%, rgba(0, 210, 255, 0.12), rgba(0, 0, 0, 0.25)); border: 1px solid rgba(0, 210, 255, 0.14);
+        }
+        .cls-att-ico img { width: 38px; height: 38px; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6)); }
+        .cls-att-ico:empty::before {
+            content: ''; width: 20px; height: 20px; background: rgba(0, 210, 255, 0.4);
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M12 2v4M12 18v4M2 12h4M18 12h4'/%3E%3C/svg%3E") center / contain no-repeat;
+                    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M12 2v4M12 18v4M2 12h4M18 12h4'/%3E%3C/svg%3E") center / contain no-repeat;
+        }
+        .cls-att-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+        .cls-att-slot {
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+            font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dynamic-color, #00d2ff);
+        }
+        .cls-att-unlock {
+            font-style: normal; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.6px; text-transform: uppercase; line-height: 1.5;
+            color: #34d399; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); padding: 0 6px; border-radius: 4px;
+        }
+        .cls-att-name {
+            font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.3px; line-height: 1.25;
+            text-transform: uppercase; color: #eef3f8; overflow-wrap: anywhere;
+        }
+
+        /* Faixa: TTK em destaque + ações */
+        .cls-strip {
+            display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border-radius: 12px;
+            background: linear-gradient(90deg, rgba(0, 210, 255, 0.07), rgba(0, 210, 255, 0.02)); border: 1px solid rgba(0, 210, 255, 0.18);
+        }
+        .cls-ttk { display: flex; flex-direction: column; gap: 4px; padding-right: 18px; border-right: 1px solid rgba(0, 210, 255, 0.18); }
+        .cls-ttk > span { font-family: var(--font-mono); font-size: 12px; letter-spacing: 2px; color: #8b949e; }
+        .cls-ttk strong {
+            font-family: 'Teko', sans-serif; font-weight: 600; font-size: 40px; line-height: 0.8; color: #00d2ff; white-space: nowrap;
+            text-shadow: 0 0 18px rgba(0, 210, 255, 0.45);
+        }
+        .cls-ttk small { margin-left: 4px; font-family: var(--font-mono); font-weight: 400; font-size: 13px; letter-spacing: 1px; color: #00d2ff; }
+        .cls-actions { flex: 1; display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+        .cls-actions .cls-act {
+            height: 40px; padding: 0 14px !important; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            background: rgba(0, 210, 255, 0.06); border: 1px solid rgba(0, 210, 255, 0.28); color: #00d2ff; cursor: pointer;
+            font-family: 'Outfit', sans-serif !important; font-size: 12px !important; font-weight: 700 !important; letter-spacing: 0.8px !important;
+            text-transform: uppercase !important; white-space: nowrap; transition: background .2s, border-color .2s, color .2s;
+        }
+        .cls-actions .cls-act:hover { background: rgba(0, 210, 255, 0.14); border-color: #00d2ff; }
+        .cls-actions .cls-act .ico, .cls-actions .copy-icon { width: 16px; height: 16px; display: inline-flex; }
+        .cls-actions .cls-copy { background: linear-gradient(90deg, #00d2ff, #2f6bff); border-color: transparent; color: #03101d; }
+        .cls-actions .cls-copy:hover { background: linear-gradient(90deg, #33dcff, #4a7fff); }
+        .cls-actions .cls-copy.copied, .cls-actions .share-btn.done { background: rgba(63, 185, 80, 0.15); border-color: #3fb950; color: #3fb950; }
+        .cls-vote { display: inline-flex; align-items: center; gap: 10px; }
+        .cls-vote .vote-counter { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.6px; color: #8b949e; white-space: nowrap; }
+
+        @media (max-width: 768px) {
+            .cls-atts { grid-template-columns: 1fr; gap: 8px; }
+            .cls-att { padding: 10px 12px; }
+            .cls-att-ico { flex-basis: 42px; height: 42px; }
+            .cls-att-ico img { width: 34px; height: 34px; }
+            .cls-att-slot, .cls-att-unlock { font-size: 12px; letter-spacing: 1px; }
+            .cls-att-name { font-size: 14px; }
+            .cls-strip { flex-direction: column; align-items: stretch; padding: 12px; }
+            .cls-ttk { flex-direction: row; align-items: center; justify-content: space-between; padding: 0 2px 10px; border-right: 0; border-bottom: 1px solid rgba(0, 210, 255, 0.18); }
+            .cls-actions { justify-content: stretch; }
+            .cls-actions > .cls-act { flex: 1 1 140px; }
+            .cls-vote { flex: 1 1 100%; }
+            .cls-vote .vote-btn { flex: 1; }
+        }
+
+        /* Topo estável enquanto as fontes carregam: com a fonte reserva (mais larga) as linhas quebravam de outro
+           jeito e tudo pulava quando a fonte certa chegava (pulo de layout / CLS). Só em telas com folga:
+           no celular estreito o texto precisa poder quebrar. */
+        .hero-stat small { display: block; line-height: 1.4; }
+        /* Os 2 botões ficam lado a lado a partir de 390 px (como já ficavam com a fonte certa); abaixo disso, empilhados.
+           Na mesma linha, a fonte reserva só quebra o texto dentro do botão (altura fixa), sem empurrar a página. */
+        @media (min-width: 390px) {
+            .hub-hero .hero-ctas { flex-wrap: nowrap; }
+        }
+        @media (min-width: 480px) {
+            .hero-eyebrow { white-space: nowrap; line-height: 1.4; }
+            .hub-hero .hero-ctas .btn-hub { white-space: nowrap; }
+            .hero-stat small { white-space: nowrap; }
+        }
+        @media (max-width: 768px) {
+            .hero-sub { min-height: calc(4 * 1.65em); } /* 4 linhas no celular, com qualquer fonte */
+        }
 </style>
     <script src="html2canvas.min.js"></script>
 </head>
 <body>
 
-    <!-- NAVBAR -->
+    <!-- NAVBAR (uma só navegação; a barra lateral saiu) -->
     <nav class="top-nav">
-        <a href="/" class="brand">WARZONE BR <span>METAS</span></a>
+        <a href="/" class="brand"><span class="brand-mark" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg></span>WARZONE BR <span>METAS</span></a>
+        <div class="hub-links" aria-label="Seções do site">
+            <button type="button" data-scroll="metas" class="is-active">Metas</button>
+            <button type="button" data-hub-filter="Meta Absoluto">Meta Absoluto</button>
+            <button type="button" data-hub-filter="CardsMeta">Cards</button>
+            <button type="button" data-scroll="sobre">Sobre o Gere</button>
+        </div>
         <div class="nav-actions">
             <a href="/admin.html" class="nav-link-item" id="nav-admin" style="display: none;">Meu Painel</a>
             <a href="/instagram.html" class="nav-link-item" id="nav-gerador" style="display: none;">Gerador de Posts</a>
@@ -1616,77 +2020,45 @@
         </div>
     </nav>
 
-    <div class="page-layout">
-
-        <!-- SIDEBAR -->
-        <aside class="sidebar" id="sidebar">
-            <div class="sidebar-section">
-                <div class="sidebar-section-title">Ranking de Loadouts</div>
-                <button class="sidebar-link active" data-filter="All">
-                    <span class="sidebar-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span> Todos
-                </button>
-                <button class="sidebar-link" data-filter="Meta Absoluto">
-                    <span class="sidebar-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></span> Meta Absoluto
-                    <span class="sidebar-badge" id="badge-meta"></span>
-                </button>
-                <button class="sidebar-link" data-filter="Longo Alcance">
-                    <span class="sidebar-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></span> Longo Alcance
-                </button>
-                <button class="sidebar-link" data-filter="Curto Alcance">
-                    <span class="sidebar-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span> Curto Alcance
-                </button>
-                <button class="sidebar-link" data-filter="Atirador de Elite">
-                    <span class="sidebar-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg></span> Atirador de Elite
-                </button>
-                <button class="sidebar-link" data-filter="Fuzil de Atirador">
-                    <span class="sidebar-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span> Fuzil de Atirador
-                </button>
+    <!-- TOPO (HERO) -->
+    <header class="hub-hero">
+        <div class="hero-inner">
+            <div class="hero-text">
+                <div class="hero-eyebrow">O hub do Warzone BR</div>
+                <h1 class="hero-title">As classes que <span>dominam o Warzone</span></h1>
+                <p class="hero-sub">Os melhores loadouts de Black Ops 7 e Modern Warfare 4, separados por estilo e testados para o competitivo. Escolha, copie o código e entre na partida.</p>
+                <div class="hero-ctas">
+                    <button type="button" class="btn-hub btn-hub--primary" data-scroll="metas">Ver as metas <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                    <button type="button" class="btn-hub btn-hub--ghost" data-hub-filter="Meta Absoluto"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg> Meta Absoluto</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat"><span class="ico-box"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><div><strong id="statClasses">—</strong><small>Classes</small></div></div>
+                    <div class="hero-stat"><span class="ico-box"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/></svg></span><div><strong id="statGames">—</strong><small>Jogos</small></div></div>
+                    <div class="hero-stat"><span class="ico-box"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></span><div><strong id="statMeta">—</strong><small>Meta absoluto</small></div></div>
+                </div>
+                <div class="last-updated hero-updated" id="lastUpdated">Atualizado recentemente</div>
             </div>
 
-            <div class="sidebar-divider"></div>
-
-            <div class="sidebar-section">
-                <div class="sidebar-section-title">Criadores</div>
-                <button class="sidebar-link" data-filter="PRO">
-                    <span class="sidebar-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></span> Criadores PRO
-                </button>
-                <button class="sidebar-link" data-filter="CardsMeta" style="border-left-color: #00d2ff;">
-                    <span class="sidebar-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg></span> Cards dos Metas
-                </button>
+            <!-- Palco: hoje mostra as armas TOP 1; os personagens entram aqui depois -->
+            <div class="hero-stage" aria-label="Destaques do meta">
+                <div class="stage-glow"></div>
+                <div class="stage-bits" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <div class="stage-pedestal" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="stage-cards" id="stageCards"></div>
+                <div class="stage-controls">
+                    <button class="stage-arrow" type="button" data-stage="prev" aria-label="Card anterior"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+                    <span class="stage-count" id="stageCount" aria-live="polite"></span>
+                    <button class="stage-arrow" type="button" data-stage="next" aria-label="Próximo card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+                    <button class="stage-all" type="button" data-hub-filter="CardsMeta">Ver todos os cards</button>
+                </div>
             </div>
+        </div>
+    </header>
 
-
-            
-            <div class="sidebar-section" style="text-align: center; margin-top: 5px; padding-bottom: 20px;">
-                <p style="color: #6e7681; font-size: 12px; margin: 0;">Criado com <span style="color:#00d2ff;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.4 8.6 3 5 6.5 5c2 0 3.5 1.2 5.5 3.4C14 6.2 15.5 5 17.5 5 21 5 22.6 8.6 21.2 11.4 19 15.6 12 20 12 20z"/></svg></span> por <strong style="color: var(--brand-color);">Gere</strong></p>
-                <p style="color: #484f58; font-size: 11px; margin: 4px 0 12px 0;">Ferramenta independente da comunidade.</p>
-                <a href="https://www.instagram.com/ogere.oficial/" target="_blank" style="display: inline-block; padding: 6px 12px; background: rgba(0, 240, 255, 0.05); border: 1px solid rgba(0, 240, 255, 0.3); color: var(--brand-color); text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.2s; box-shadow: 0 0 10px rgba(0,240,255,0.05);" onmouseover="this.style.background='rgba(0, 240, 255, 0.15)'; this.style.borderColor='var(--brand-color)';" onmouseout="this.style.background='rgba(0, 240, 255, 0.05)'; this.style.borderColor='rgba(0, 240, 255, 0.3)';">Conheça o Gere</a>
-                <button id="pix-btn" onclick="
-                    navigator.clipboard.writeText('mathgerelima@gmail.com').then(() => {
-                        const btn = document.getElementById('pix-btn');
-                        const orig = btn.innerHTML;
-                        btn.innerHTML = 'Chave Pix copiada!';
-                        btn.style.background = 'rgba(63, 185, 80, 0.15)';
-                        btn.style.borderColor = '#3fb950';
-                        btn.style.color = '#3fb950';
-                        setTimeout(() => {
-                            btn.innerHTML = orig;
-                            btn.style.background = 'rgba(34, 197, 94, 0.05)';
-                            btn.style.borderColor = 'rgba(34, 197, 94, 0.3)';
-                            btn.style.color = '#22c55e';
-                        }, 3000);
-                    });
-                " style="display: inline-block; margin-top: 8px; padding: 6px 12px; background: rgba(34, 197, 94, 0.05); border: 1px solid rgba(34, 197, 94, 0.3); color: #22c55e; border-radius: 4px; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.2s; cursor: pointer; font-family: 'Outfit', sans-serif; box-shadow: 0 0 10px rgba(34,197,94,0.05);" onmouseover="this.style.background='rgba(34, 197, 94, 0.15)'; this.style.borderColor='#22c55e';" onmouseout="this.style.background='rgba(34, 197, 94, 0.05)'; this.style.borderColor='rgba(34, 197, 94, 0.3)';">Apoie via Pix</button>
-            </div>
-        </aside>
-
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
-            <div class="page-header">
-                <h1>Ranking de Loadouts — <span>As Melhores Classes</span></h1>
-                <p>Confira os loadouts mais eficientes para o competitivo. Cada classe é testada e otimizada por especialistas para garantir o melhor desempenho em combates de todas as distâncias.</p>
-                <div class="header-meta-row">
-                    <div class="last-updated" id="lastUpdated">Atualizado recentemente</div>
+    <!-- METAS: abas de jogo, filtros e busca num lugar só -->
+    <section class="hub-metas" id="metas">
+        <div class="hub-container">
+            <div class="hub-bar" id="hubBar">
                     <div class="game-selector-container" id="gameSelector">
                         <button class="game-tab-btn active" data-game="ALL" title="Ver todas as armas">
                             <span class="game-tab-dot"></span> TODAS
@@ -1698,19 +2070,21 @@
                             <span class="game-tab-dot"></span> MODERN WARFARE 4
                         </button>
                     </div>
+                    <button class="filter-btn filter-btn-cards hub-cards-btn" data-filter="CardsMeta"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg> Cards dos Metas</button>
+                    <div class="search-box" id="searchBox">
+                        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <input type="search" id="searchInput" placeholder="Buscar arma (ex.: AXION)" aria-label="Buscar arma pelo nome" autocomplete="off" spellcheck="false">
+                        <button type="button" class="search-clear" id="searchClear" aria-label="Limpar busca"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                    </div>
+                <div class="filters-container hub-filters" id="filters">
+                    <button class="filter-btn active" data-filter="All"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Todos</button>
+                    <button class="filter-btn" data-filter="Meta Absoluto"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg> Meta Absoluto <span class="filter-count" id="badge-meta"></span></button>
+                    <button class="filter-btn" data-filter="Longo Alcance"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg> Longo Alcance</button>
+                    <button class="filter-btn" data-filter="Curto Alcance"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg> Curto Alcance</button>
+                    <button class="filter-btn" data-filter="Atirador de Elite"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg> Atirador de Elite</button>
+                    <button class="filter-btn" data-filter="Fuzil de Atirador"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg> Fuzil de Atirador</button>
+                    <!-- Criadores PRO: desligado (o código continua na página para projetos futuros) -->
                 </div>
-            </div>
-
-            <!-- Mobile-only filter pills (sidebar hidden on mobile) -->
-            <div class="filters-container" id="filters">
-                <button class="filter-btn active" data-filter="All">Todos</button>
-                <button class="filter-btn" data-filter="Meta Absoluto">Meta Absoluto</button>
-                <button class="filter-btn" data-filter="Longo Alcance">Longo Alcance</button>
-                <button class="filter-btn" data-filter="Curto Alcance">Curto Alcance</button>
-                <button class="filter-btn" data-filter="Atirador de Elite">Atirador de Elite</button>
-                <button class="filter-btn" data-filter="Fuzil de Atirador">Fuzil de Atirador</button>
-                <button class="filter-btn filter-btn-pro" data-filter="PRO">Criadores PRO</button>
-                <button class="filter-btn filter-btn-cards" data-filter="CardsMeta" style="border-color: rgba(0, 210, 255, 0.4); color: #00d2ff;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg> Cards dos Metas</button>
             </div>
 
             <!-- Meta Update Banner -->
@@ -1719,20 +2093,50 @@
                 <button onclick="document.getElementById('meta-banner').style.display='none'" style="background: none; border: none; color: #6e7681; cursor: pointer; font-size: 18px; line-height: 1; padding: 0;">×</button>
             </div>
 
-            <div class="search-box" id="searchBox">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                <input type="search" id="searchInput" placeholder="Buscar arma (ex.: AXION)" aria-label="Buscar arma pelo nome" autocomplete="off" spellcheck="false">
-                <button type="button" class="search-clear" id="searchClear" aria-label="Limpar busca"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-            </div>
-
             <h3 class="section-title" id="section-title">TODAS AS ARMAS</h3>
-            
+
             <div class="weapons-list" id="weapons-list">
                 <div class="loading-state">Carregando loadouts...</div>
             </div>
-        </main>
+        </div>
+    </section>
 
-    </div>
+    <!-- SOBRE O GERE -->
+    <section class="hub-about" id="sobre">
+        <div class="hub-container about-inner">
+            <div class="about-art">
+                <div class="about-pedestal" aria-hidden="true"><span></span><span></span></div>
+                <img src="mini_gere.webp" alt="Mini Gere, mascote do Warzone BR Metas" width="390" height="693" loading="lazy">
+            </div>
+            <div class="about-text">
+                <div class="hero-eyebrow">Sobre o Gere</div>
+                <h2>Quem está por trás <span>das metas</span></h2>
+                <p>O Warzone BR Metas é um projeto independente da comunidade, criado pelo Gere para reunir num só lugar as classes que estão dominando o Warzone, separadas por jogo e por estilo, com o código pronto para copiar.</p>
+                <p>No Instagram você acompanha os vídeos do Mini Gere com as metas explicadas.</p>
+                <div class="hero-ctas">
+                    <a class="btn-hub btn-hub--primary" href="https://www.instagram.com/ogere.oficial/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> Siga @ogere.oficial</a>
+                    <button type="button" class="btn-hub btn-hub--ghost" onclick="document.getElementById('livepixModal').style.display='flex'"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.4 8.6 3 5 6.5 5c2 0 3.5 1.2 5.5 3.4C14 6.2 15.5 5 17.5 5 21 5 22.6 8.6 21.2 11.4 19 15.6 12 20 12 20z"/></svg> Apoie o projeto</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="hub-footer">
+        <div class="hub-container">
+            <div class="footer-row">
+                <a href="/" class="footer-brand">WARZONE BR <span>METAS</span></a>
+                <div class="footer-links">
+                    <button type="button" data-scroll="metas">Metas</button>
+                    <button type="button" data-hub-filter="Meta Absoluto">Meta Absoluto</button>
+                    <button type="button" data-hub-filter="CardsMeta">Cards</button>
+                    <button type="button" data-scroll="sobre">Sobre o Gere</button>
+                    <a href="https://www.instagram.com/ogere.oficial/" target="_blank" rel="noopener">Instagram</a>
+                </div>
+            </div>
+            <p class="footer-legal">Criado por Gere (@ogere.oficial). Call of Duty®, Black Ops e Modern Warfare são marcas da Activision. Warzone BR Metas é um projeto de fã independente, sem vínculo com a Activision.</p>
+        </div>
+    </footer>
 
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
@@ -2053,6 +2457,8 @@
                 if (savedGame) setGame(savedGame, false);
                 updateSectionTitle('All');
                 if (!openFromHash()) renderWeapons('All');
+                window.buildMetaCardHtml = buildMetaCardHtml;
+                if (window.hubInit) window.hubInit(allWeapons, baseWeaponsList);
                 window.addEventListener('hashchange', () => openFromHash());
 
             } catch (err) {
@@ -2185,35 +2591,13 @@
             }
 
             // === RENDER WEAPONS ===
-            function renderWeapons(filter) {
-                const list = document.getElementById('weapons-list');
-                list.innerHTML = '';
-
-                                // CARDS DOS METAS (CARTAS RARAS - META ABSOLUTO)
-                if (filter === 'CardsMeta') {
-                    const byGame = currentGame === 'ALL'
-                        ? allWeapons
-                        : allWeapons.filter(w => (w.game || 'BO7') === currentGame);
-
-                    const metaCards = byGame.filter(w => {
-                        const baseW = baseWeaponsList.find(b => b.id === w.baseWeaponId) || {};
-                        return w.absoluteMeta === true || (w.playstyle || baseW.playstyle) === 'Meta Absoluto';
-                    });
-
-                    if (metaCards.length === 0) {
-                        list.innerHTML = '<div class="empty-state">Nenhum Card Meta encontrado para este filtro de jogo.</div>';
-                        return;
-                    }
-
-                    const grid = document.createElement('div');
-                    grid.className = 'cards-meta-grid';
-
-                    metaCards.forEach((w, index) => {
+            // Desenho do Card do Meta: usado na aba Cards e no topo do hub (mesmo card nos dois)
+            function buildMetaCardHtml(w, index, idPrefix = 'meta-card-') {
                         const baseW = baseWeaponsList.find(b => b.id === w.baseWeaponId) || {};
                         const imgSrc = w.image || baseW.image || 'https://via.placeholder.com/300x150/161b22/8b949e?text=Arma';
                         const playstyle = w.playstyle || baseW.playstyle || 'Longo Alcance';
                         const displayPlaystyle = playstyle === 'Meta Absoluto' ? 'Meta Absoluto' : playstyle;
-                        const cardId = `meta-card-${w.id || index}`;
+                        const cardId = `${idPrefix}${w.id || index}`;
 
                         let attachmentsList = [];
                         if (w.attachments) {
@@ -2242,9 +2626,7 @@
                             `;
                         });
 
-                        const wrapper = document.createElement('div');
-                        wrapper.className = 'rare-card-wrapper';
-                        wrapper.innerHTML = `
+                        return `
                             <div class="meta-card" id="${cardId}">
                                 <div class="stars-ribbon" title="Raridade Máxima">★★★★★</div>
                                 <div class="card-top-title">MELHOR CLASSE WARZONE</div>
@@ -2279,6 +2661,38 @@
 
                                 <div class="card-footer">WARZONEBRMETAS</div>
                             </div>
+`;
+            }
+
+            function renderWeapons(filter) {
+                const list = document.getElementById('weapons-list');
+                list.innerHTML = '';
+
+                                // CARDS DOS METAS (CARTAS RARAS - META ABSOLUTO)
+                if (filter === 'CardsMeta') {
+                    const byGame = currentGame === 'ALL'
+                        ? allWeapons
+                        : allWeapons.filter(w => (w.game || 'BO7') === currentGame);
+
+                    const metaCards = byGame.filter(w => {
+                        const baseW = baseWeaponsList.find(b => b.id === w.baseWeaponId) || {};
+                        return w.absoluteMeta === true || (w.playstyle || baseW.playstyle) === 'Meta Absoluto';
+                    });
+
+                    if (metaCards.length === 0) {
+                        list.innerHTML = '<div class="empty-state">Nenhum Card Meta encontrado para este filtro de jogo.</div>';
+                        return;
+                    }
+
+                    const grid = document.createElement('div');
+                    grid.className = 'cards-meta-grid';
+
+                    metaCards.forEach((w, index) => {
+                        const cardId = `meta-card-${w.id || index}`;
+                        const wrapper = document.createElement('div');
+                        wrapper.className = 'rare-card-wrapper';
+                        wrapper.innerHTML = `
+${buildMetaCardHtml(w, index)}
 
                             <div class="card-actions-bar">
                                 <button class="btn-download-card" onclick="downloadMetaCard('${cardId}', '${w.weaponName || w.name || 'Arma'}', this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg> Baixar Card</button>
@@ -2508,34 +2922,30 @@
                     };
                     const borderColor = borderColors[displayPlaystyle] || '#00d2ff';
 
+                    // Painel da classe: acessórios na ordem do armeiro, com ícone e nível (como no Card dos Metas)
+                    const CLS_SLOTS = ['boca', 'cano', 'laser', 'lente', 'acoplamento', 'carregador', 'mods', 'cabo', 'coronha'];
+                    const CLS_LABEL = { boca: 'Boca', cano: 'Cano', laser: 'Laser', lente: 'Lente', acoplamento: 'Acoplamento', carregador: 'Carregador', mods: 'Mods', cabo: 'Cabo', coronha: 'Coronha' };
+                    const clsEsc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+                    const clsRank = s => { const i = CLS_SLOTS.indexOf(String(s).toLowerCase()); return i < 0 ? 99 : i; };
                     let attachmentsHtml = '';
-                    if (w.attachments) {
-                        for (const [slot, item] of Object.entries(w.attachments)) {
-                            let itemName = '';
-                            if (typeof item === 'string') itemName = item;
-                            else if (item && typeof item === 'object') itemName = item.name;
-                            if (itemName && itemName.trim() !== '') {
-                                attachmentsHtml += `<div class="attachment-pill"><span>${slot.toUpperCase()}</span> ${itemName}</div>`;
-                            }
-                        }
-                    }
-
-                    if (normTTK(w.ttk)) {
-                        attachmentsHtml += `<div class="attachment-pill"><span style="color: #00d2ff;">TTK</span> ${normTTK(w.ttk)}</div>`;
-                    }
+                    Object.entries(w.attachments || {})
+                        .sort((a, b) => clsRank(a[0]) - clsRank(b[0]))
+                        .forEach(([slot, item]) => {
+                            const att = getAttachmentMeta(w, slot, item);
+                            const name = String(att.name || '').trim();
+                            if (!name) return;
+                            const label = CLS_LABEL[String(slot).toLowerCase()] || slot;
+                            const ico = att.icon ? `<img src="${clsEsc(att.icon)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : '';
+                            const unlock = att.unlock ? `<em class="cls-att-unlock">${clsEsc(att.unlock)}</em>` : '';
+                            attachmentsHtml += `<div class="cls-att"><div class="cls-att-ico">${ico}</div><div class="cls-att-txt"><span class="cls-att-slot">${clsEsc(label)}${unlock}</span><strong class="cls-att-name">${clsEsc(name)}</strong></div></div>`;
+                        });
+                    const clsTtk = normTTK(w.ttk);
+                    const MOSTRAR_VIEWS = false; // contador de visualizações escondido (guardado para uso futuro)
 
                     // Code pill for header
                     const codePillHtml = w.code 
                         ? `<div class="weapon-code-pill" data-code="${w.code}" ><span class="copy-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span> ${w.code}</div>` 
                         : '';
-
-                    // Code pill for body (copyable)
-                    if (w.code) {
-                        attachmentsHtml += `<div class="attachment-pill" style="border-color: rgba(0,210,255,0.15); background: rgba(0,210,255,0.04); cursor:pointer;" data-code="${w.code}">
-                            <span style="color:#00d2ff;">CÓDIGO DE COMPARTILHAMENTO</span> 
-                            <div style="font-family: 'Courier New', monospace; font-size: 14px; color: #00d2ff; font-weight: 600;">${w.code}</div>
-                        </div>`;
-                    }
 
                     const row = document.createElement('div');
                     row.className = 'weapon-accordion' + (topOf(w) < 99 ? ' is-top' : '');
@@ -2561,7 +2971,7 @@
                                 </div>
                             </div>
                             <div class="weapon-header-right">
-                                ${w.views && w.views > 0 ? `<span style="color:#484f58; font-size:11px; font-family: var(--font-mono);"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> ${w.views >= 1000 ? (w.views/1000).toFixed(1)+'k' : w.views}</span>` : ''}
+                                ${MOSTRAR_VIEWS && w.views && w.views > 0 ? `<span style="color:#484f58; font-size:11px; font-family: var(--font-mono);"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> ${w.views >= 1000 ? (w.views/1000).toFixed(1)+'k' : w.views}</span>` : ''}
                                 ${isAbsoluteMeta && w.recoilImage ? `<button class="recoil-btn" data-img="${w.recoilImage}" data-name="${w.weaponName || w.name}" title="Ver Padrão de Recoil" style="padding: 5px 10px; background: rgba(255,170,0,0.08); border: 1px solid rgba(255,170,0,0.35); border-radius: 6px; color: #ffaa00; font-size: 11px; font-weight: 700; cursor: pointer; font-family: 'Outfit', sans-serif; white-space: nowrap; transition: all 0.2s;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg> Recoil</button>` : ''}
                                 ${isAbsoluteMeta && w.previewVideo ? `<button class="video-preview-btn" data-video="${w.previewVideo}" data-name="${w.weaponName || w.name}" title="Ver Prévia da Arma" style="padding: 5px 10px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.35); border-radius: 6px; color: #818cf8; font-size: 11px; font-weight: 700; cursor: pointer; font-family: 'Outfit', sans-serif; white-space: nowrap; transition: all 0.2s;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg> Prévia</button>` : ''}
                                 ${codePillHtml}
@@ -2569,7 +2979,17 @@
                             </div>
                         </div>
                         <div class="accordion-body">
-                            <div class="attachments-grid">${attachmentsHtml}<div style="background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.2) 100%); border: 1px solid rgba(0,210,255,0.15); padding: 12px 16px; border-radius: 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;"><button class="vote-btn" data-weapon-id="${w.id}" style="flex: 1; padding: 8px 12px; background: rgba(0,210,255,0.06); border: 1px solid rgba(0,210,255,0.25); border-radius: 6px; color: #00d2ff; font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px; white-space: nowrap;">${hasVoted(w.id) ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Aprovado!' : '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg> Aprovar esta classe'}</button><span class="vote-counter" style="color: #6e7681; font-size: 11px; font-family: var(--font-mono); white-space: nowrap;">${w.votos || 0} votos</span>${w._slug ? `<button type="button" class="share-btn" title="Compartilhar o link desta classe"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartilhar</span></button>` : ''}</div></div>
+                            <div class="cls-main">
+                                <div class="cls-atts">${attachmentsHtml}</div>
+                                <div class="cls-strip">
+                                    ${clsTtk ? `<div class="cls-ttk"><span>TTK</span><strong>${clsTtk.replace(/\s*MS$/, '')}<small>MS</small></strong></div>` : ''}
+                                    <div class="cls-actions">
+                                        ${w.code ? `<button type="button" class="cls-act cls-copy" data-code="${clsEsc(w.code)}" title="Copiar o código ${clsEsc(w.code)}"><span class="copy-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span> Copiar código</button>` : ''}
+                                        ${w._slug ? `<button type="button" class="share-btn cls-act" title="Compartilhar o link desta classe"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartilhar</span></button>` : ''}
+                                        <div class="cls-vote"><button class="vote-btn cls-act" data-weapon-id="${w.id}" title="Aprovar esta classe">${hasVoted(w.id) ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Aprovado!' : '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg> Aprovar'}</button><span class="vote-counter">${w.votos || 0} votos</span></div>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="weapon-image">
                                 <img loading="lazy" decoding="async" src="${imgSrc}" alt="${w.name}" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x150/161b22/8b949e?text=Arma';">
                                 
@@ -2800,5 +3220,229 @@
         </div>
     </div>
 
+    <script>
+    // ===== LAYOUT HUB: navegação por seções, palco do topo e contadores =====
+    // Fundo dos cards do topo: começa a baixar logo depois da 1ª pintura (antes disso atrasaria o texto;
+    // esperar o CSS pedir deixava os cards sem fundo por ~3 s no celular)
+    (function () {
+        var feito = false;
+        function baixar() { if (feito) return; feito = true; new Image().src = "fundo_card_blur.jpg"; }
+        try {
+            new PerformanceObserver(function (l) {
+                if (l.getEntries().some(function (e) { return e.name === "first-contentful-paint"; })) baixar();
+            }).observe({ type: "paint", buffered: true });
+        } catch (e) {}
+        setTimeout(baixar, 3000);
+    })();
+    (function () {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const navH = () => (document.querySelector('.top-nav') || {}).offsetHeight || 60;
+
+        function goTo(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const y = el.getBoundingClientRect().top + window.scrollY - navH() - 8;
+            window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
+
+        // Botões de seção (sem mexer no #hash, que é usado pelo link de cada classe)
+        document.addEventListener('click', e => {
+            const s = e.target.closest('[data-scroll]');
+            if (s) { e.preventDefault(); goTo(s.dataset.scroll); return; }
+            const f = e.target.closest('[data-hub-filter]');
+            if (f) {
+                e.preventDefault();
+                const btn = document.querySelector(`.hub-bar .filter-btn[data-filter="${f.dataset.hubFilter}"]`);
+                if (btn) btn.click();
+            }
+        });
+
+        // Ao trocar filtro ou jogo, leva o visitante para o começo da lista
+        document.querySelectorAll('.hub-bar .filter-btn, #gameSelector .game-tab-btn').forEach(b => {
+            b.addEventListener('click', () => {
+                const metas = document.getElementById('metas');
+                const top = metas.getBoundingClientRect().top - navH();
+                if (Math.abs(top) > 12) requestAnimationFrame(() => goTo('metas'));
+            });
+        });
+
+        // Item ativo da navegação conforme a seção na tela
+        const links = [...document.querySelectorAll('.hub-links [data-scroll]')];
+        if ('IntersectionObserver' in window && links.length) {
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(en => {
+                    if (!en.isIntersecting) return;
+                    links.forEach(l => l.classList.toggle('is-active', l.dataset.scroll === en.target.id));
+                });
+            }, { rootMargin: '-45% 0px -50% 0px' });
+            ['metas', 'sobre'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+        }
+
+        // Palco: inclina levemente com o mouse (só computador)
+        const hero = document.querySelector('.hub-hero');
+        const cards = document.getElementById('stageCards');
+        if (hero && cards && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            let raf = 0;
+            hero.addEventListener('mousemove', e => {
+                const r = hero.getBoundingClientRect();
+                const mx = (e.clientX - r.left) / r.width - 0.5;
+                const my = (e.clientY - r.top) / r.height - 0.5;
+                cancelAnimationFrame(raf);
+                raf = requestAnimationFrame(() => {
+                    cards.style.setProperty('--mx', mx.toFixed(3));
+                    cards.style.setProperty('--my', my.toFixed(3));
+                });
+            });
+            hero.addEventListener('mouseleave', () => { cards.style.setProperty('--mx', 0); cards.style.setProperty('--my', 0); });
+        }
+
+        const bar = document.getElementById("hubBar");
+        if (bar) {
+            let lastY = window.scrollY, ticking = false, holdAway = 0;
+            window.addEventListener("scroll", () => {
+                if (ticking) return; ticking = true;
+                requestAnimationFrame(() => {
+                    ticking = false;
+                    const y = window.scrollY;
+                    const cs = getComputedStyle(bar);
+                    const stuck = cs.position === "sticky" && bar.getBoundingClientRect().top <= parseFloat(cs.top) + 1;
+                    if (performance.now() < holdAway) { lastY = y; return; }
+                    if (!stuck && bar.classList.contains("is-away")) {
+                        // Fora da posição fixa, volta na hora (sem deslizar por cima do topo)
+                        bar.classList.add("no-anim"); bar.classList.remove("is-away");
+                        void bar.offsetWidth; bar.classList.remove("no-anim");
+                    } else if (y < lastY - 4) bar.classList.remove("is-away");
+                    else if (stuck && y > lastY + 4) bar.classList.add("is-away");
+                    lastY = y;
+                });
+            }, { passive: true });
+            // Ao usar a barra (filtro, jogo, busca), ela continua à vista
+            bar.addEventListener("focusin", () => bar.classList.remove("is-away"));
+            // Ao abrir uma classe pelo link (#), a barra sai da frente para não cobrir a classe
+            window.addEventListener("hashchange", () => {
+                if (getComputedStyle(bar).position !== "sticky" || !location.hash) return;
+                holdAway = performance.now() + 700;
+                bar.classList.add("is-away");
+            });
+        }
+
+        const TYPE_ORDER = ['Longo Alcance', 'Curto Alcance', 'Atirador de Elite', 'Fuzil de Atirador'];
+
+        // Chamado pela página quando as classes terminam de carregar
+        window.hubInit = function (all, bases) {
+            const baseOf = w => bases.find(b => b.id === w.baseWeaponId) || {};
+            const typeOf = w => {
+                const t = w.playstyle || baseOf(w).playstyle || '';
+                return t === 'Meta Absoluto' ? 'Longo Alcance' : t;
+            };
+            const isMeta = w => w.absoluteMeta === true || (w.playstyle || baseOf(w).playstyle) === 'Meta Absoluto';
+
+            // Contadores reais
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            set('statClasses', all.length);
+            set('statGames', new Set(all.map(w => w.game).filter(Boolean)).size);
+            set('statMeta', all.filter(isMeta).length);
+
+            // Palco: os Cards dos Metas das armas TOP do MW4 (segue o ranking do painel)
+            // Ordem: TOP 1 de cada estilo, depois TOP 2, depois TOP 3
+            if (!cards || typeof window.buildMetaCardHtml !== "function") return;
+            const rank = w => Number(w.rankTop) || 0;
+            const list = all.filter(w => (w.game || "BO7") === "MW4" && rank(w) >= 1 && rank(w) <= 3)
+                .sort((a, b) => rank(a) - rank(b) || TYPE_ORDER.indexOf(typeOf(a)) - TYPE_ORDER.indexOf(typeOf(b)));
+            if (!list.length) { const st = document.querySelector(".hero-stage"); if (st) st.hidden = true; return; }
+
+            cards.innerHTML = "";
+            // Cards que começam escondidos (fora do trio da frente) só baixam as imagens quando chegam perto da vez
+            const lastIdx = list.length - 1;
+            const els = list.map((w, i) => {
+                const el = document.createElement("div");
+                const adiar = i > 1 && i < lastIdx;
+                el.className = "hero-card";
+                el.dataset.slug = w._slug || "";
+                el.innerHTML = '<div class="hero-card-float">' + window.buildMetaCardHtml(w, i, "hero-card-")
+                    .replace(/ crossorigin="anonymous"/g, "") + "</div>"; // no topo não há "Baixar Card": sem isso a imagem da arma baixava duas vezes
+                if (adiar) el.innerHTML = el.innerHTML.replace(/(<img\b[^>]*?)\ssrc="/g, "$1 data-hsrc=\"");
+                cards.appendChild(el);
+                return el;
+            });
+            const total = els.length;
+            const counter = document.getElementById("stageCount");
+            let cur = 0;
+            let preCarregar = false; // depois que a página termina de carregar, já busca as imagens do próximo card
+            function revelar(el) {
+                el.querySelectorAll("img[data-hsrc]").forEach(img => { img.src = img.dataset.hsrc; img.removeAttribute("data-hsrc"); });
+            }
+            function show(n) {
+                cur = (n + total) % total;
+                els.forEach((el, i) => {
+                    const d = (i - cur + total) % total;
+                    el.classList.toggle("is-main", d === 0);
+                    el.classList.toggle("is-right", total > 1 && d === 1);
+                    el.classList.toggle("is-left", total > 2 && d === total - 1);
+                    el.setAttribute("aria-hidden", d === 0 ? "false" : "true");
+                    el.tabIndex = d === 0 ? 0 : -1;
+                    if (d <= 1 || d === total - 1 || (preCarregar && d === 2)) revelar(el);
+                    if (d === 0) el.setAttribute("aria-label", "Abrir a classe " + (list[i].name || ""));
+                });
+                if (counter) counter.textContent = (cur + 1) + " / " + total;
+            }
+            show(0);
+            const ligarPreCarga = () => { preCarregar = true; show(cur); };
+            if (document.readyState === "complete") setTimeout(ligarPreCarga, 1500);
+            else window.addEventListener("load", () => setTimeout(ligarPreCarga, 1500), { once: true });
+
+            // Abrir a classe do card da frente (mesmo caminho do link de cada classe)
+            function openCard(slug) {
+                if (!slug) return;
+                if (decodeURIComponent(location.hash.slice(1)).toLowerCase() === slug) {
+                    history.replaceState(null, "", location.pathname + location.search);
+                }
+                location.hash = slug;
+            }
+
+            // Troca automática a cada 5 s; para com o mouse em cima, com a aba escondida
+            // ou com o topo fora da tela (com "menos movimento" ligado, a troca é só um esmaecimento)
+            let timer = 0, hovering = false, visible = true;
+            const canRun = () => total > 1 && !hovering && visible && !document.hidden;
+            function restart() { clearInterval(timer); if (canRun()) timer = setInterval(() => show(cur + 1), 5000); }
+            function go(n) { show(n); restart(); }
+
+            cards.addEventListener("click", e => {
+                const el = e.target.closest(".hero-card");
+                if (!el) return;
+                e.preventDefault();
+                if (el.classList.contains("is-main")) openCard(el.dataset.slug);
+                else if (el.classList.contains("is-left")) go(cur - 1);
+                else if (el.classList.contains("is-right")) go(cur + 1);
+            });
+            cards.addEventListener("keydown", e => {
+                const el = e.target.closest(".hero-card.is-main");
+                if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openCard(el.dataset.slug); }
+                if (e.key === "ArrowLeft") go(cur - 1);
+                if (e.key === "ArrowRight") go(cur + 1);
+            });
+            document.querySelectorAll("[data-stage]").forEach(b => b.addEventListener("click", () => go(cur + (b.dataset.stage === "next" ? 1 : -1))));
+
+            const stage = document.querySelector(".hero-stage");
+            if (stage) {
+                stage.addEventListener("mouseenter", () => { hovering = true; restart(); });
+                stage.addEventListener("mouseleave", () => { hovering = false; restart(); });
+                // Arrastar com o dedo no celular
+                let x0 = null;
+                stage.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+                stage.addEventListener("touchend", e => {
+                    if (x0 === null) return;
+                    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+                    if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+                }, { passive: true });
+                if ("IntersectionObserver" in window) {
+                    new IntersectionObserver(en => { visible = en[0].isIntersecting; restart(); }).observe(stage);
+                }
+            }
+            document.addEventListener("visibilitychange", restart);
+            restart();
+        };
+    })();
+    </script>
 </body>
 </html>
