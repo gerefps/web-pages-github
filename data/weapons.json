@@ -1,265 +1,274 @@
 [
   {
     "id": "17831996372122924",
-    "game": "BO7",
-    "votos": 13,
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "recoilImage": "",
-    "code": "A03-2JE9M-EQERH-FU11",
-    "views": 274,
-    "userRole": "MASTER",
     "easeScore": 6.8,
-    "absoluteMeta": false,
-    "name": "MXR 17",
-    "previewVideo": "",
-    "baseWeaponId": "1783209625235",
-    "image": "/uploads/1793411942708.png",
+    "ttk": "600 MS",
     "playstyle": "Longo Alcance",
+    "absoluteMeta": false,
+    "previewVideo": "",
+    "name": "MXR 17",
+    "views": 274,
+    "image": "/uploads/1793411942708.png",
+    "game": "BO7",
+    "category": "fuzil de assalto",
+    "code": "A03-2JE9M-EQERH-FU11",
     "attachments": {
       "cano": {
         "icon": "https://assets.codmunity.gg/optimized/greavesscourgebarrel_bo7_icon.webp",
         "name": "CANO FLAGELO GRAVES DE 17"
       },
-      "lente": {
+      "mods": {
         "icon": "",
-        "name": "redwell 30-s 2x "
+        "name": "OTAN 7.62 RM"
       },
       "acoplamento": {
         "icon": "",
         "name": "EMPUNHADURA VAS DE CONVERGENCIA "
       },
-      "mods": {
-        "icon": "",
-        "name": "OTAN 7.62 RM"
-      },
       "boca": {
-        "icon": "https://assets.codmunity.gg/optimized/monolithicsuppressor_bo7_icon.webp",
-        "name": "SILENCIADOR MONOLITICO "
+        "name": "SILENCIADOR MONOLITICO ",
+        "icon": "https://assets.codmunity.gg/optimized/monolithicsuppressor_bo7_icon.webp"
+      },
+      "lente": {
+        "name": "redwell 30-s 2x ",
+        "icon": ""
       }
     },
-    "category": "fuzil de assalto",
+    "votos": 13,
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
+    "recoilImage": "",
     "bulletVelocity": 1194.16,
-    "ttk": "600 MS"
+    "baseWeaponId": "1783209625235",
+    "userRole": "MASTER"
   },
   {
     "id": "1783208197675",
-    "baseWeaponId": "1783209442640",
     "userRole": "MASTER",
     "views": 202,
-    "category": "Submetralhadora",
     "code": "S09-2JF2Q-9B3Y2-HL11",
-    "image": "/uploads/1793411930598.png",
-    "name": "REV 46",
     "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "recoilImage": "",
-    "previewVideo": "",
-    "absoluteMeta": true,
-    "playstyle": "Curto Alcance",
+    "game": "BO7",
+    "name": "REV 46",
     "votos": 15,
+    "baseWeaponId": "1783209442640",
+    "image": "/uploads/1793411930598.png",
+    "recoilImage": "",
     "attachments": {
+      "boca": {
+        "name": "Freio de boca LTI ",
+        "icon": ""
+      },
       "carregador": {
-        "icon": "",
-        "name": "carregador estendido cawdor"
+        "name": "carregador estendido cawdor",
+        "icon": ""
       },
       "mods": {
-        "icon": "",
-        "name": "4,6X30 MM PRESURIZADA"
-      },
-      "boca": {
-        "icon": "",
-        "name": "Freio de boca LTI "
-      },
-      "lente": {
-        "icon": "",
-        "name": "FANG HOVERPOINT ELO"
+        "name": "4,6X30 MM PRESURIZADA",
+        "icon": ""
       },
       "cano": {
         "icon": "",
         "name": "cano redwell anolis 9,6"
+      },
+      "lente": {
+        "name": "FANG HOVERPOINT ELO",
+        "icon": ""
       }
     },
     "ttk": "544 MS",
-    "game": "BO7"
+    "playstyle": "Curto Alcance",
+    "category": "Submetralhadora",
+    "previewVideo": "",
+    "absoluteMeta": true
   },
   {
     "id": "1sFIIPjGFwkdnRs2CA6r",
-    "image": "/uploads/1793412294907.png",
+    "userRole": "MASTER",
     "attachments": {
-      "coronha": {
-        "icon": "",
-        "name": "CRONHA PLAGIARY"
-      },
-      "carregador": {
-        "icon": "",
-        "name": "CARREGADOR ESTENDIDO DEBASE"
+      "boca": {
+        "name": "MONOLITHIC SUPPRESSOR",
+        "icon": ""
       },
       "cano": {
-        "icon": "",
-        "name": "CANO BANDOLIER "
+        "name": "CANO BANDOLIER ",
+        "icon": ""
       },
-      "lente": {
-        "icon": "",
-        "name": "REDWELL 30 S 2X"
+      "carregador": {
+        "name": "CARREGADOR ESTENDIDO DEBASE",
+        "icon": ""
       },
       "mods": {
-        "icon": "",
-        "name": "8X57MM FMJ "
+        "name": "8X57MM FMJ ",
+        "icon": ""
       },
-      "boca": {
-        "icon": "",
-        "name": "MONOLITHIC SUPPRESSOR"
+      "coronha": {
+        "name": "CRONHA PLAGIARY",
+        "icon": ""
+      },
+      "lente": {
+        "name": "REDWELL 30 S 2X",
+        "icon": ""
       }
     },
-    "userRole": "MASTER",
-    "playstyle": "Longo Alcance",
-    "game": "BO7",
-    "views": 162,
     "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "code": "A16-23Y1W-7P3LQ-11",
-    "name": "FG42",
-    "baseWeaponId": "1784832330175",
-    "recoilImage": "",
     "previewVideo": "",
     "absoluteMeta": false,
+    "image": "/uploads/1793412294907.png",
+    "name": "FG42",
+    "playstyle": "Longo Alcance",
     "votos": 6,
-    "ttk": "0,690 MS"
+    "ttk": "0,690 MS",
+    "recoilImage": "",
+    "baseWeaponId": "1784832330175",
+    "code": "A16-23Y1W-7P3LQ-11",
+    "views": 162,
+    "game": "BO7"
   },
   {
     "id": "3VaqOTQKWRjQtyGP0rQk",
+    "name": "AK 27",
+    "code": "A02-21XVE-G8CIG-C811",
+    "absoluteMeta": false,
     "game": "BO7",
+    "userRole": "MASTER",
+    "ttk": "690 MS",
+    "category": "fuzil de assalto",
     "views": 32,
     "image": "/uploads/1793411954283.png",
+    "votos": 1,
+    "playstyle": "Longo Alcance",
+    "baseWeaponId": "1783264947249",
     "attachments": {
       "boca": {
         "icon": "",
         "name": "MONOLITHIC SUPPRESSOR"
       },
-      "mods": {
-        "name": "MUNIÇÃO DA RM ",
-        "icon": ""
-      },
       "carregador": {
-        "name": "CARREGADOR ESTENDIDO EPITAPH",
-        "icon": ""
+        "icon": "",
+        "name": "CARREGADOR ESTENDIDO EPITAPH"
       },
-      "lente": {
-        "name": "redwell 30s 2x",
-        "icon": ""
+      "mods": {
+        "icon": "",
+        "name": "MUNIÇÃO DA RM "
       },
       "cano": {
         "icon": "",
         "name": "cano pesado vandal 17,6"
-      }
-    },
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "playstyle": "Longo Alcance",
-    "absoluteMeta": false,
-    "code": "A02-21XVE-G8CIG-C811",
-    "votos": 1,
-    "name": "AK 27",
-    "category": "fuzil de assalto",
-    "userRole": "MASTER",
-    "ttk": "690 MS",
-    "baseWeaponId": "1783264947249"
-  },
-  {
-    "id": "5hKbqJubzvDp3czPHyyi",
-    "baseWeaponId": "1794153538217",
-    "playstyle": "Curto Alcance",
-    "recoilImage": "",
-    "code": "S04-DBNYW-N5FU1-1",
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "absoluteMeta": true,
-    "previewVideo": "",
-    "name": "WZ.55",
-    "attachments": {
-      "cano": {
-        "name": "gw sender 500",
-        "icon": "/attachments/mw4/gw_sender_500_mw4_icon.webp",
-        "unlock": "Level 5"
-      },
-      "coronha": {
-        "icon": "",
-        "unlock": "",
-        "name": "coronha wire"
-      },
-      "carregador": {
-        "unlock": "Level 49",
-        "icon": "/attachments/mw4/50_round_drum_mag_mw4_icon_v3.webp",
-        "name": "Carregador de Tambor de 50 Projéteis"
       },
       "lente": {
-        "name": "sz prima-4 dot ",
-        "icon": "/attachments/mw4/sz_prima_4_dot_mw4_icon.webp",
-        "unlock": "Nível 29"
-      },
-      "boca": {
-        "unlock": "Nível 11",
-        "icon": "/attachments/mw4/ftac_silent_recon_mw4_icon.webp",
-        "name": "ftac silent recon"
+        "icon": "",
+        "name": "redwell 30s 2x"
       }
     },
-    "userRole": "MASTER",
-    "image": "/uploads/1794153538135.png",
-    "game": "MW4",
-    "ttk": "0,560"
-  },
-  {
-    "id": "DtePKFJTgb15Bq4a5AhD",
-    "image": "/uploads/1796567153843.png",
-    "userRole": "MASTER",
-    "game": "MW4",
-    "ttk": "0,456",
-    "recoilImage": "",
-    "baseWeaponId": "1796567153913",
-    "playstyle": "Curto Alcance",
-    "attachments": {
-      "cano": {
-        "unlock": "Nível 14",
-        "name": "Hanbit RDR-Tiger 50-X",
-        "icon": ""
-      },
-      "laser": {
-        "icon": "/attachments/mw4/schlager_visiv_5_mw4_icon.webp",
-        "name": "Schlager VISIV-5",
-        "unlock": "Nível 25"
-      },
-      "carregador": {
-        "unlock": "Nível 3",
-        "icon": "/attachments/mw4/53_round_mag_mw4_icon.webp",
-        "name": "Carregador de 53 Projéteis"
-      },
-      "coronha": {
-        "icon": "/attachments/mw4/mt_l5_jinhwa_mw4_icon.webp",
-        "name": "MT-L5 Jinhwa",
-        "unlock": "Nível 36"
-      },
-      "boca": {
-        "unlock": "Nível 11",
-        "name": "Ftac silent recon",
-        "icon": "/attachments/mw4/ftac_silent_recon_mw4_icon.webp"
-      }
-    },
-    "code": "S05-3LZ4W-1YY11",
-    "name": "ppsh 41",
-    "absoluteMeta": true,
-    "previewVideo": "",
     "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2"
   },
   {
-    "id": "GGCIBHD1fxtIlWpYxesc",
+    "id": "5hKbqJubzvDp3czPHyyi",
+    "name": "WZ.55",
     "attachments": {
-      "cano": {
-        "icon": "",
-        "name": "CANO LTI ASCENDANCY 11,5"
+      "coronha": {
+        "name": "coronha wire",
+        "unlock": "",
+        "icon": ""
       },
       "carregador": {
-        "icon": "",
-        "name": "CARREGADOR ESTENDIDO LOCUS"
+        "icon": "/attachments/mw4/50_round_drum_mag_mw4_icon_v3.webp",
+        "unlock": "Level 49",
+        "name": "Carregador de Tambor de 50 Projéteis"
       },
       "boca": {
-        "icon": "",
-        "name": "Freio de boca LTI "
+        "icon": "/attachments/mw4/ftac_silent_recon_mw4_icon.webp",
+        "unlock": "Nível 11",
+        "name": "ftac silent recon"
+      },
+      "cano": {
+        "icon": "/attachments/mw4/gw_sender_500_mw4_icon.webp",
+        "name": "gw sender 500",
+        "unlock": "Level 5"
+      },
+      "lente": {
+        "unlock": "Nível 29",
+        "name": "sz prima-4 dot ",
+        "icon": "/attachments/mw4/sz_prima_4_dot_mw4_icon.webp"
+      }
+    },
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
+    "absoluteMeta": false,
+    "previewVideo": "",
+    "code": "S04-DBNYW-N5FU1-1",
+    "game": "MW4",
+    "image": "/uploads/1794153538135.png",
+    "userRole": "MASTER",
+    "ttk": "0,560",
+    "playstyle": "Curto Alcance",
+    "baseWeaponId": "1794153538217",
+    "recoilImage": ""
+  },
+  {
+    "id": "DtePKFJTgb15Bq4a5AhD",
+    "baseWeaponId": "1796567153913",
+    "attachments": {
+      "laser": {
+        "name": "Schlager VISIV-5",
+        "unlock": "Nível 25",
+        "icon": "/attachments/mw4/schlager_visiv_5_mw4_icon.webp"
+      },
+      "boca": {
+        "icon": "/attachments/mw4/ftac_silent_recon_mw4_icon.webp",
+        "unlock": "Nível 11",
+        "name": "Ftac silent recon"
+      },
+      "carregador": {
+        "icon": "/attachments/mw4/53_round_mag_mw4_icon.webp",
+        "unlock": "Nível 3",
+        "name": "Carregador de 53 Projéteis"
+      },
+      "coronha": {
+        "unlock": "Nível 36",
+        "name": "MT-L5 Jinhwa",
+        "icon": "/attachments/mw4/mt_l5_jinhwa_mw4_icon.webp"
+      },
+      "cano": {
+        "name": "Hanbit RDR-Tiger 50-X",
+        "unlock": "Nível 14",
+        "icon": ""
+      }
+    },
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
+    "absoluteMeta": true,
+    "previewVideo": "",
+    "playstyle": "Curto Alcance",
+    "recoilImage": "",
+    "name": "ppsh 41",
+    "code": "S05-3LZ4W-1YY11",
+    "image": "/uploads/1796567153843.png",
+    "game": "MW4",
+    "userRole": "MASTER",
+    "ttk": "0,456"
+  },
+  {
+    "id": "GGCIBHD1fxtIlWpYxesc",
+    "baseWeaponId": "1783295135589",
+    "userRole": "MASTER",
+    "views": 49,
+    "votos": 4,
+    "playstyle": "Curto Alcance",
+    "ttk": "510 MS",
+    "image": "/uploads/1793412151057.png",
+    "code": "S07-9CWYC-XG11",
+    "game": "BO7",
+    "attachments": {
+      "cano": {
+        "name": "CANO LTI ASCENDANCY 11,5",
+        "icon": ""
+      },
+      "boca": {
+        "name": "Freio de boca LTI ",
+        "icon": ""
+      },
+      "carregador": {
+        "name": "CARREGADOR ESTENDIDO LOCUS",
+        "icon": ""
       },
       "acoplamento": {
         "name": "VAS CONVERGENCE FOREGRIP",
@@ -270,70 +279,74 @@
         "name": "CORONHA LEVE ITINERANTE "
       }
     },
-    "game": "BO7",
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "votos": 4,
-    "baseWeaponId": "1783295135589",
-    "image": "/uploads/1793412151057.png",
-    "playstyle": "Curto Alcance",
-    "ttk": "510 MS",
-    "userRole": "MASTER",
-    "code": "S07-9CWYC-XG11",
     "absoluteMeta": false,
     "name": "STURMWOLF 45",
-    "views": 49
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2"
   },
   {
     "id": "HDSfquVtFvjMSKMmc3Mb",
-    "image": "/uploads/1796939876879.png",
-    "code": "C03-8UWUF-GZC11",
-    "baseWeaponId": "1796939877092",
+    "playstyle": "Curto Alcance",
+    "ttk": "",
+    "userRole": "MASTER",
     "recoilImage": "",
-    "name": "REZI 12",
-    "previewVideo": "",
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "absoluteMeta": true,
+    "image": "/uploads/1796939876879.png",
+    "baseWeaponId": "1796939877092",
     "game": "MW4",
     "attachments": {
       "cano": {
+        "name": "HAEBANG 635R-7",
         "unlock": "Nível 26",
-        "icon": "/attachments/mw4/haebang_635r_7_mw4_icon.webp",
-        "name": "HAEBANG 635R-7"
-      },
-      "acoplamento": {
-        "icon": "",
-        "name": "DEMO SERVICE-12G(GUARDA LEVE)",
-        "unlock": ""
+        "icon": "/attachments/mw4/haebang_635r_7_mw4_icon.webp"
       },
       "mods": {
-        "unlock": "Nível 60",
         "icon": "/attachments/mw4/rezi_12_enforcer_mw4_icon.webp",
+        "unlock": "Nível 60",
         "name": "REZI 12 EXECUTOR"
       },
-      "boca": {
-        "icon": "/attachments/mw4/exp_firelite_12_mw4_icon.webp",
-        "name": "EXP FIRELITE 12",
-        "unlock": "Nível 24"
+      "acoplamento": {
+        "unlock": "",
+        "icon": "",
+        "name": "DEMO SERVICE-12G(GUARDA LEVE)"
       },
       "laser": {
-        "unlock": "Nível 15",
+        "name": "QFL-S4.5",
         "icon": "/attachments/mw4/qfl_s4_5_mw4_icon.webp",
-        "name": "QFL-S4.5"
+        "unlock": "Nível 15"
+      },
+      "boca": {
+        "name": "EXP FIRELITE 12",
+        "icon": "/attachments/mw4/exp_firelite_12_mw4_icon.webp",
+        "unlock": "Nível 24"
       }
     },
-    "playstyle": "Curto Alcance",
-    "userRole": "MASTER",
-    "ttk": ""
+    "code": "C03-8UWUF-GZC11",
+    "absoluteMeta": true,
+    "previewVideo": "",
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
+    "name": "REZI 12"
   },
   {
     "id": "ILEhUyNF5ABQR7T5sF1R",
-    "image": "/uploads/1793411948576.png",
     "category": "Submetralhadora",
-    "game": "BO7",
+    "baseWeaponId": "1783209945126",
+    "recoilImage": "",
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
+    "name": "Carbon 57",
+    "views": 27,
+    "previewVideo": "",
+    "absoluteMeta": false,
     "attachments": {
-      "mods": {
+      "carregador": {
         "icon": "",
-        "name": "5.7X28 MM RM"
+        "name": "Carregador MFS Renown PI"
+      },
+      "cano": {
+        "icon": "",
+        "name": "cano leve orbital 8,6"
+      },
+      "mods": {
+        "name": "5.7X28 MM RM",
+        "icon": ""
       },
       "boca": {
         "icon": "",
@@ -342,123 +355,124 @@
       "coronha": {
         "icon": "",
         "name": "REVESTIMENTO ELO PESADO"
-      },
-      "carregador": {
-        "icon": "",
-        "name": "Carregador MFS Renown PI"
-      },
-      "cano": {
-        "icon": "",
-        "name": "cano leve orbital 8,6"
       }
     },
-    "ttk": "0,525 MS",
-    "views": 27,
-    "userRole": "MASTER",
-    "absoluteMeta": false,
-    "previewVideo": "",
     "code": "S05-21WSG-FCAJK-QU11",
-    "name": "Carbon 57",
-    "recoilImage": "",
-    "votos": 3,
-    "baseWeaponId": "1783209945126",
     "playstyle": "Curto Alcance",
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2"
+    "image": "/uploads/1793411948576.png",
+    "game": "BO7",
+    "userRole": "MASTER",
+    "votos": 3,
+    "ttk": "0,525 MS"
   },
   {
     "id": "IpbCAr3m99EOJ2p8kvnu",
-    "code": "A03-26ETA-CN8MJ-11",
-    "name": "HAN 86",
-    "userRole": "MASTER",
     "ttk": "0,658",
+    "userRole": "MASTER",
     "recoilImage": "",
     "playstyle": "Longo Alcance",
     "absoluteMeta": true,
     "previewVideo": "",
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
     "game": "MW4",
-    "image": "/uploads/1793976978368.png",
     "attachments": {
-      "boca": {
-        "name": "FSS IS300",
-        "icon": "/attachments/mw4/fss_is300_mw4_icon.webp",
-        "unlock": "Nível 6"
-      },
-      "acoplamento": {
-        "unlock": "Nível 17",
-        "icon": "/attachments/mw4/fss_tac90_grip_mw4_icon.webp",
-        "name": "Empunhadura FSS Tac90"
+      "cano": {
+        "icon": "",
+        "name": "HANBIT LIGHTNING-7 465 MM",
+        "unlock": ""
       },
       "carregador": {
-        "unlock": "Nível 51",
         "name": "Carregador de 45 Projéteis",
+        "unlock": "Nível 51",
         "icon": "/attachments/mw4/45_round_mag_mw4_icon.webp"
       },
       "lente": {
+        "unlock": "Nível 12",
         "name": "Cronen R808",
-        "icon": "/attachments/mw4/cronen_r808_mw4_icon.webp",
-        "unlock": "Nível 12"
+        "icon": "/attachments/mw4/cronen_r808_mw4_icon.webp"
       },
-      "cano": {
-        "name": "HANBIT LIGHTNING-7 465 MM",
-        "icon": "",
-        "unlock": ""
+      "acoplamento": {
+        "icon": "/attachments/mw4/fss_tac90_grip_mw4_icon.webp",
+        "unlock": "Nível 17",
+        "name": "Empunhadura FSS Tac90"
+      },
+      "boca": {
+        "unlock": "Nível 6",
+        "icon": "/attachments/mw4/fss_is300_mw4_icon.webp",
+        "name": "FSS IS300"
       }
     },
+    "code": "A03-26ETA-CN8MJ-11",
+    "name": "HAN 86",
     "baseWeaponId": "1793976978661",
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2"
+    "image": "/uploads/1793976978368.png"
   },
   {
     "id": "JRvgGBIsFymYbN00kHVm",
-    "baseWeaponId": "1783294520254",
-    "userRole": "MASTER",
-    "views": 38,
-    "code": "S10-6K652-8W11",
+    "ttk": "498 MS",
     "category": "Submetralhadora",
-    "image": "/uploads/1793412057914.png",
-    "name": "KOGOT 7",
+    "baseWeaponId": "1783294520254",
     "recoilImage": "",
+    "views": 38,
     "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "previewVideo": "",
-    "absoluteMeta": false,
     "playstyle": "Curto Alcance",
-    "votos": 3,
     "attachments": {
-      "acoplamento": {
-        "icon": "",
-        "name": "Empunhadura EAM STEADY-90"
+      "boca": {
+        "name": "freio hawker-9 ",
+        "icon": ""
       },
       "coronha": {
-        "icon": "",
-        "name": "CORONHA F7 HOWL"
-      },
-      "cano": {
-        "icon": "",
-        "name": "cano targil hock-XR 8,5"
-      },
-      "boca": {
-        "icon": "",
-        "name": "freio hawker-9 "
+        "name": "CORONHA F7 HOWL",
+        "icon": ""
       },
       "carregador": {
         "icon": "",
         "name": "carregador vex expanse "
+      },
+      "acoplamento": {
+        "name": "Empunhadura EAM STEADY-90",
+        "icon": ""
+      },
+      "cano": {
+        "icon": "",
+        "name": "cano targil hock-XR 8,5"
       }
     },
-    "ttk": "498 MS",
-    "game": "BO7"
+    "game": "BO7",
+    "code": "S10-6K652-8W11",
+    "userRole": "MASTER",
+    "previewVideo": "",
+    "absoluteMeta": false,
+    "name": "KOGOT 7",
+    "votos": 3,
+    "image": "/uploads/1793412057914.png"
   },
   {
     "id": "L0BMFq112LrM6wuwvoJH",
     "userRole": "MASTER",
-    "baseWeaponId": "1784242179048",
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
     "absoluteMeta": true,
     "previewVideo": "",
-    "game": "BO7",
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
     "recoilImage": "",
-    "playstyle": "Longo Alcance",
     "image": "/uploads/1793412997682.png",
+    "baseWeaponId": "1784242179048",
+    "ttk": "0,630",
+    "code": "A09-23Y1W-DYJLZ-11",
+    "game": "BO7",
+    "name": "VOYAK KT-3",
     "attachments": {
+      "coronha": {
+        "name": "REVISTIMENTO DE CONTROLE V-LAST",
+        "icon": ""
+      },
+      "cano": {
+        "icon": "",
+        "name": "CANO LTI GRAV-4 "
+      },
+      "carregador": {
+        "name": "TAMBOR SK-GARRISON",
+        "icon": ""
+      },
       "boca": {
         "icon": "",
         "name": "SILENCIADOR MONOLITCO "
@@ -466,39 +480,23 @@
       "lente": {
         "icon": "",
         "name": "RED WELL 30-S 2X"
-      },
-      "coronha": {
-        "icon": "",
-        "name": "REVISTIMENTO DE CONTROLE V-LAST"
-      },
-      "carregador": {
-        "name": "TAMBOR SK-GARRISON",
-        "icon": ""
-      },
-      "cano": {
-        "icon": "",
-        "name": "CANO LTI GRAV-4 "
       }
     },
-    "code": "A09-23Y1W-DYJLZ-11",
-    "name": "VOYAK KT-3",
-    "ttk": "0,630"
+    "playstyle": "Longo Alcance"
   },
   {
     "id": "LaHZBu07mHC0e0ZcsDlK",
-    "previewVideo": "",
+    "userRole": "MASTER",
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
     "image": "/uploads/1796567092005.png",
-    "absoluteMeta": true,
+    "code": "A05-2TKDT-S59Z7-11",
+    "playstyle": "Longo Alcance",
+    "game": "MW4",
     "attachments": {
       "carregador": {
+        "name": "Carregador de Tambor de 60 Projéteis",
         "unlock": "Nível 58",
-        "icon": "/attachments/mw4/60_round_drum_mag_mw4_icon.webp",
-        "name": "Carregador de Tambor de 60 Projéteis"
-      },
-      "boca": {
-        "icon": "/attachments/mw4/fss_is300_mw4_icon.webp",
-        "name": "FSS IS300",
-        "unlock": "Level 4"
+        "icon": "/attachments/mw4/60_round_drum_mag_mw4_icon.webp"
       },
       "coronha": {
         "unlock": "Nível 6",
@@ -506,136 +504,127 @@
         "icon": "/attachments/mw4/demo_hvr2_stock_mw4_icon.webp"
       },
       "lente": {
-        "unlock": "Nível 11",
-        "icon": "/attachments/mw4/locus_px3_canted_mw4_icon.webp",
-        "name": "Locus PX3 Inclinada"
-      },
-      "cano": {
-        "unlock": "Level 32",
-        "name": "LE Crosswind 18\"",
-        "icon": "/attachments/mw4/18_le_crosswind_mw4_icon.webp"
-      }
-    },
-    "code": "A05-2TKDT-S59Z7-11",
-    "baseWeaponId": "1796566993350",
-    "ttk": "0,620",
-    "name": "M4",
-    "playstyle": "Longo Alcance",
-    "recoilImage": "",
-    "game": "MW4",
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "userRole": "MASTER"
-  },
-  {
-    "id": "P2Qgat1YLMv8NBSuOUTs",
-    "playstyle": "Atirador de Elite",
-    "attachments": {
-      "lente": {
-        "icon": "/attachments/mw4/hanbit_3080_fireline_mw4_icon.webp",
-        "name": "HANBIT 3080 FIRELINE",
-        "unlock": "Nível 13"
-      },
-      "cano": {
-        "icon": "",
-        "name": "TT BAEM 12",
-        "unlock": ""
-      },
-      "coronha": {
-        "icon": "/attachments/mw4/tt_g76_rp_stock_mw4_icon.webp",
-        "name": "CORONHA TT G76-RP",
-        "unlock": "Nível 46"
-      },
-      "mods": {
-        "unlock": "Nível 42",
-        "icon": "/attachments/mw4/ammunition_mw4_icon.webp",
-        "name": "7.62X54 MMR DE ALTA VELOCIDADE "
-      },
-      "laser": {
-        "unlock": "Nível 25",
-        "icon": "/attachments/mw4/schlager_visiv_5_mw4_icon.webp",
-        "name": "SCHLAGER VISIV-5"
-      }
-    },
-    "ttk": "",
-    "code": "",
-    "name": "kg-7 vulcAN",
-    "previewVideo": "",
-    "absoluteMeta": true,
-    "recoilImage": "",
-    "game": "MW4",
-    "image": "/uploads/1796940913450.png",
-    "baseWeaponId": "1796940913524",
-    "userRole": "MASTER",
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2"
-  },
-  {
-    "id": "PEZHaTNsVMMKjvoeybVw",
-    "ttk": "0,608",
-    "playstyle": "Longo Alcance",
-    "attachments": {
-      "lente": {
         "name": "Locus PX3 Inclinada",
         "unlock": "Nível 11",
         "icon": "/attachments/mw4/locus_px3_canted_mw4_icon.webp"
       },
       "cano": {
-        "name": "Cano BCS-K 589 mm",
-        "icon": "/attachments/mw4/bcs_k_589mm_barrel_mw4_icon.webp",
-        "unlock": "Nível 24"
-      },
-      "carregador": {
-        "unlock": "Nível 10",
-        "icon": "/attachments/mw4/45_round_mag_7_62_mw4_icon.webp",
-        "name": "Carregador de 45 Projéteis de 7.62"
-      },
-      "coronha": {
-        "name": "Kastov Ridgewood 7",
-        "icon": "/attachments/mw4/kastov_ridgewood_7_mw4_icon.webp",
-        "unlock": "Nível 5"
+        "icon": "/attachments/mw4/18_le_crosswind_mw4_icon.webp",
+        "unlock": "Level 32",
+        "name": "LE Crosswind 18\""
       },
       "boca": {
-        "name": "Mono Calibre 12",
-        "unlock": "Nível 34",
-        "icon": "/attachments/mw4/gauge_12_mono_mw4_icon.webp"
+        "name": "FSS IS300",
+        "unlock": "Level 4",
+        "icon": "/attachments/mw4/fss_is300_mw4_icon.webp"
       }
     },
-    "game": "MW4",
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "baseWeaponId": "1794330462343",
-    "absoluteMeta": true,
-    "name": "KASTOV 762",
-    "previewVideo": "",
+    "name": "M4",
+    "baseWeaponId": "1796566993350",
+    "ttk": "0,620",
     "recoilImage": "",
-    "image": "/uploads/1794330462265.png",
+    "previewVideo": "",
+    "absoluteMeta": true
+  },
+  {
+    "id": "P2Qgat1YLMv8NBSuOUTs",
+    "baseWeaponId": "1796940913524",
+    "attachments": {
+      "laser": {
+        "name": "SCHLAGER VISIV-5",
+        "unlock": "Nível 25",
+        "icon": "/attachments/mw4/schlager_visiv_5_mw4_icon.webp"
+      },
+      "coronha": {
+        "name": "CORONHA TT G76-RP",
+        "unlock": "Nível 46",
+        "icon": "/attachments/mw4/tt_g76_rp_stock_mw4_icon.webp"
+      },
+      "cano": {
+        "unlock": "",
+        "name": "TT BAEM 12",
+        "icon": ""
+      },
+      "mods": {
+        "icon": "/attachments/mw4/ammunition_mw4_icon.webp",
+        "name": "7.62X54 MMR DE ALTA VELOCIDADE ",
+        "unlock": "Nível 42"
+      },
+      "lente": {
+        "unlock": "Nível 13",
+        "icon": "/attachments/mw4/hanbit_3080_fireline_mw4_icon.webp",
+        "name": "HANBIT 3080 FIRELINE"
+      }
+    },
+    "userRole": "MASTER",
+    "playstyle": "Atirador de Elite",
+    "ttk": "",
+    "code": "",
+    "game": "MW4",
+    "image": "/uploads/1796940913450.png",
+    "previewVideo": "",
+    "absoluteMeta": true,
+    "recoilImage": "",
+    "name": "kg-7 vulcAN",
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2"
+  },
+  {
+    "id": "PEZHaTNsVMMKjvoeybVw",
+    "game": "MW4",
     "code": "A01-2R4MU-1UWWU-11",
-    "userRole": "MASTER"
+    "image": "/uploads/1794330462265.png",
+    "ttk": "0,608",
+    "attachments": {
+      "carregador": {
+        "unlock": "Nível 10",
+        "name": "Carregador de 45 Projéteis de 7.62",
+        "icon": "/attachments/mw4/45_round_mag_7_62_mw4_icon.webp"
+      },
+      "boca": {
+        "icon": "/attachments/mw4/gauge_12_mono_mw4_icon.webp",
+        "name": "Mono Calibre 12",
+        "unlock": "Nível 34"
+      },
+      "coronha": {
+        "unlock": "Nível 5",
+        "icon": "/attachments/mw4/kastov_ridgewood_7_mw4_icon.webp",
+        "name": "Kastov Ridgewood 7"
+      },
+      "lente": {
+        "icon": "/attachments/mw4/locus_px3_canted_mw4_icon.webp",
+        "unlock": "Nível 11",
+        "name": "Locus PX3 Inclinada"
+      },
+      "cano": {
+        "name": "Cano BCS-K 589 mm",
+        "unlock": "Nível 24",
+        "icon": "/attachments/mw4/bcs_k_589mm_barrel_mw4_icon.webp"
+      }
+    },
+    "absoluteMeta": false,
+    "previewVideo": "",
+    "name": "KASTOV 762",
+    "userRole": "MASTER",
+    "playstyle": "Longo Alcance",
+    "recoilImage": "",
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
+    "baseWeaponId": "1794330462343"
   },
   {
     "id": "Pr28f4DILx30jdYp2dkY",
-    "userRole": "MASTER",
-    "recoilImage": "",
-    "playstyle": "Longo Alcance",
-    "views": 73,
-    "code": "A13-23Y3A-MYDVW-11",
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
+    "baseWeaponId": "1783294574404",
+    "votos": 4,
+    "game": "BO7",
     "image": "/uploads/1793412067608.png",
-    "category": "fuzil de assalto",
+    "code": "A13-23Y3A-MYDVW-11",
+    "views": 73,
     "name": "AN 94",
+    "recoilImage": "",
+    "category": "fuzil de assalto",
     "ttk": "625 MS",
-    "previewVideo": "",
-    "absoluteMeta": false,
+    "userRole": "MASTER",
     "attachments": {
-      "lente": {
-        "icon": "",
-        "name": "REDWELL 30-S 2X"
-      },
-      "carregador": {
-        "icon": "",
-        "name": "carregador estendido 2"
-      },
-      "cano": {
-        "icon": "",
-        "name": "cano benthic 15"
-      },
       "acoplamento": {
         "icon": "",
         "name": "VAS CONVERGENCE FOREGRIP"
@@ -643,155 +632,159 @@
       "boca": {
         "icon": "",
         "name": "MONOLITHIC SUPPRESSOR"
+      },
+      "lente": {
+        "name": "REDWELL 30-S 2X",
+        "icon": ""
+      },
+      "carregador": {
+        "name": "carregador estendido 2",
+        "icon": ""
+      },
+      "cano": {
+        "icon": "",
+        "name": "cano benthic 15"
       }
     },
-    "votos": 4,
-    "game": "BO7",
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "baseWeaponId": "1783294574404"
+    "previewVideo": "",
+    "absoluteMeta": false,
+    "playstyle": "Longo Alcance"
   },
   {
     "id": "Shw4W4IZoWRHTq8Tj1Nx",
     "baseWeaponId": "1794329725487",
-    "playstyle": "Longo Alcance",
-    "image": "/uploads/1794329725176.png",
-    "name": "FINN",
-    "code": "L03-Y1P3P-E5XB1-1",
-    "ttk": "0,780",
-    "recoilImage": "",
-    "absoluteMeta": true,
-    "previewVideo": "",
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "game": "MW4",
-    "userRole": "MASTER",
     "attachments": {
-      "boca": {
-        "name": "FSS IS300",
-        "icon": "/attachments/mw4/fss_is300_mw4_icon.webp",
-        "unlock": "Level 35"
-      },
-      "coronha": {
-        "icon": "/attachments/mw4/exp_bulldog_9_mw4_icon.webp",
-        "name": "EXP Bulldog-9",
-        "unlock": "Level 55"
-      },
-      "cano": {
-        "unlock": "Level 14",
-        "icon": "/attachments/mw4/tt_seongun_508mm_mw4_icon.webp",
-        "name": "TT Seongun 508 mm"
-      },
-      "acoplamento": {
-        "unlock": "Nível 45",
-        "icon": "/attachments/mw4/bruen_renegade_grip_mw4_icon_v2.webp",
-        "name": "Empunhadura Renegado Bruen"
-      },
       "lente": {
         "unlock": "Nível 12",
         "name": "Cronen R808",
         "icon": "/attachments/mw4/cronen_r808_mw4_icon.webp"
+      },
+      "cano": {
+        "name": "TT Seongun 508 mm",
+        "icon": "/attachments/mw4/tt_seongun_508mm_mw4_icon.webp",
+        "unlock": "Level 14"
+      },
+      "acoplamento": {
+        "icon": "/attachments/mw4/bruen_renegade_grip_mw4_icon_v2.webp",
+        "name": "Empunhadura Renegado Bruen",
+        "unlock": "Nível 45"
+      },
+      "boca": {
+        "unlock": "Level 35",
+        "name": "FSS IS300",
+        "icon": "/attachments/mw4/fss_is300_mw4_icon.webp"
+      },
+      "coronha": {
+        "icon": "/attachments/mw4/exp_bulldog_9_mw4_icon.webp",
+        "unlock": "Level 55",
+        "name": "EXP Bulldog-9"
       }
-    }
+    },
+    "userRole": "MASTER",
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
+    "image": "/uploads/1794329725176.png",
+    "name": "FINN",
+    "previewVideo": "",
+    "absoluteMeta": true,
+    "game": "MW4",
+    "ttk": "0,780",
+    "playstyle": "Longo Alcance",
+    "code": "L03-Y1P3P-E5XB1-1",
+    "recoilImage": ""
   },
   {
     "id": "XNZO3cUxSedn9WLndnUH",
-    "game": "BO7",
-    "userRole": "MASTER",
-    "recoilImage": "",
     "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "playstyle": "Curto Alcance",
+    "absoluteMeta": true,
+    "previewVideo": "",
+    "recoilImage": "",
+    "userRole": "MASTER",
+    "image": "/uploads/1793412329624.png",
+    "baseWeaponId": "1793330022767",
+    "name": "VMP",
+    "ttk": "0,496",
     "attachments": {
-      "acoplamento": {
-        "icon": "",
-        "name": "protetor de mão estabolidador force "
-      },
       "boca": {
-        "icon": "",
-        "name": "freio de boca lti"
-      },
-      "cano": {
-        "name": "cano nocturnal-VI 14.6",
+        "name": "freio de boca lti",
         "icon": ""
       },
-      "carregador": {
-        "name": "carregador estendido 2 ",
+      "acoplamento": {
+        "name": "protetor de mão estabolidador force ",
         "icon": ""
       },
       "cabo": {
         "icon": "",
         "name": "empunhadura comando tático mfs"
-      }
-    },
-    "code": "S14-88BZT-JH11",
-    "name": "VMP",
-    "baseWeaponId": "1793330022767",
-    "image": "/uploads/1793412329624.png",
-    "absoluteMeta": true,
-    "ttk": "0,496",
-    "previewVideo": ""
-  },
-  {
-    "id": "XcRozgSv788AK55YHNHw",
-    "ttk": "0 MS",
-    "votos": 5,
-    "playstyle": "Atirador de Elite",
-    "attachments": {
-      "cabo": {
+      },
+      "carregador": {
         "icon": "",
-        "name": "EMPUNHADURA REDWELL GORDON"
+        "name": "carregador estendido 2 "
       },
       "cano": {
         "icon": "",
-        "name": "CANO SALTIRE DISPATCH 24"
-      },
-      "mods": {
-        "icon": "",
-        "name": "FERROLHO RAPIDO"
-      },
-      "laser": {
-        "icon": "",
-        "name": "CONJUNTO DE LASERS INSTINTIC DE 1 MW"
-      },
-      "carregador": {
-        "icon": "",
-        "name": "CARREGADOR RAPIDO CARMATION"
+        "name": "cano nocturnal-VI 14.6"
       }
     },
+    "playstyle": "Curto Alcance",
     "game": "BO7",
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "views": 79,
-    "baseWeaponId": "1784863497194",
-    "absoluteMeta": false,
+    "code": "S14-88BZT-JH11"
+  },
+  {
+    "id": "XcRozgSv788AK55YHNHw",
     "name": "STRIDER 300",
+    "attachments": {
+      "cabo": {
+        "name": "EMPUNHADURA REDWELL GORDON",
+        "icon": ""
+      },
+      "carregador": {
+        "name": "CARREGADOR RAPIDO CARMATION",
+        "icon": ""
+      },
+      "laser": {
+        "name": "CONJUNTO DE LASERS INSTINTIC DE 1 MW",
+        "icon": ""
+      },
+      "cano": {
+        "name": "CANO SALTIRE DISPATCH 24",
+        "icon": ""
+      },
+      "mods": {
+        "name": "FERROLHO RAPIDO",
+        "icon": ""
+      }
+    },
+    "baseWeaponId": "1784863497194",
+    "code": "R07-BH8J8-93M11",
+    "game": "BO7",
+    "ttk": "0 MS",
     "previewVideo": "",
-    "recoilImage": "",
+    "absoluteMeta": false,
     "userRole": "MASTER",
+    "playstyle": "Atirador de Elite",
+    "views": 79,
+    "recoilImage": "",
     "image": "/uploads/1793412317054.png",
-    "code": "R07-BH8J8-93M11"
+    "votos": 5,
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2"
   },
   {
     "id": "dejw7m6CVywO7ZrHgcRO",
-    "playstyle": "Curto Alcance",
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "views": 117,
-    "userRole": "MASTER",
-    "category": "Submetralhadora",
-    "recoilImage": "",
-    "game": "BO7",
     "image": "/uploads/1793412223786.png",
-    "baseWeaponId": "1784216877030",
-    "votos": 5,
-    "ttk": "480 MS",
     "name": "VST",
+    "recoilImage": "",
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
+    "votos": 5,
+    "absoluteMeta": false,
+    "previewVideo": "",
+    "category": "Submetralhadora",
     "code": "S12-9CWYK-1611",
+    "views": 117,
+    "playstyle": "Curto Alcance",
+    "game": "BO7",
+    "userRole": "MASTER",
+    "ttk": "480 MS",
     "attachments": {
-      "boca": {
-        "icon": "",
-        "name": "estabilizador hawker mk.2"
-      },
-      "carregador": {
-        "icon": "",
-        "name": "CARREGADOR ESTENDIDO AVAR "
-      },
       "coronha": {
         "icon": "",
         "name": "REVESTIMENTO VAS BLENCH "
@@ -800,185 +793,195 @@
         "icon": "",
         "name": "CANO ENMITY 9,7"
       },
-      "acoplamento": {
+      "boca": {
         "icon": "",
-        "name": "VAS CONVERGENCE FOREGRIP"
+        "name": "estabilizador hawker mk.2"
+      },
+      "carregador": {
+        "icon": "",
+        "name": "CARREGADOR ESTENDIDO AVAR "
+      },
+      "acoplamento": {
+        "name": "VAS CONVERGENCE FOREGRIP",
+        "icon": ""
       }
     },
-    "absoluteMeta": false,
-    "previewVideo": ""
+    "baseWeaponId": "1784216877030"
   },
   {
     "id": "dpa6PonPZG4B0igaLm0j",
-    "ttk": "0,576",
     "game": "MW4",
-    "baseWeaponId": "1793987554544",
-    "previewVideo": "",
-    "absoluteMeta": true,
+    "code": "S03-3K9Y5-JZCUD-QH11",
     "playstyle": "Curto Alcance",
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
+    "baseWeaponId": "1793987554544",
     "attachments": {
-      "cano": {
-        "name": "VB-46 Series 11",
-        "icon": "/attachments/mw4/vb_46_series_11_mw4_icon.webp",
-        "unlock": "Level 3"
-      },
       "cabo": {
-        "unlock": "",
         "icon": "",
+        "unlock": "",
         "name": "EMPUNHADURA DE COMBATE LM"
       },
+      "boca": {
+        "icon": "/attachments/mw4/212_lc40_comp_mw4_icon.webp",
+        "name": "Compensador 212 LC40",
+        "unlock": "Nível 14"
+      },
+      "cano": {
+        "name": "VB-46 Series 11",
+        "unlock": "Level 3",
+        "icon": "/attachments/mw4/vb_46_series_11_mw4_icon.webp"
+      },
       "coronha": {
-        "icon": "",
         "name": "CORONHA EXO U-TURN",
+        "icon": "",
         "unlock": ""
       },
       "mods": {
-        "unlock": "",
         "icon": "",
+        "unlock": "",
         "name": "4,6X30 MM DE ALTA VELOCIDADE"
-      },
-      "boca": {
-        "name": "Compensador 212 LC40",
-        "icon": "/attachments/mw4/212_lc40_comp_mw4_icon.webp",
-        "unlock": "Nível 14"
       }
     },
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
     "name": "VEL 46",
-    "code": "S03-3K9Y5-JZCUD-QH11",
-    "image": "/uploads/1793987554438.png",
+    "recoilImage": "",
     "userRole": "MASTER",
-    "recoilImage": ""
+    "ttk": "0,576",
+    "previewVideo": "",
+    "absoluteMeta": false,
+    "image": "/uploads/1793987554438.png"
   },
   {
     "id": "eH2bU5kxoPDdA7ZRLRr4",
-    "ttk": "",
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
+    "recoilImage": "",
+    "baseWeaponId": "1796940156482",
     "image": "/uploads/1796940156414.png",
+    "ttk": "",
     "playstyle": "Curto Alcance",
     "name": "jak 12",
-    "recoilImage": "",
-    "code": "C02-BGVRZ-DRN71",
     "previewVideo": "",
     "absoluteMeta": true,
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
     "userRole": "MASTER",
+    "game": "MW4",
     "attachments": {
-      "laser": {
-        "icon": "/attachments/mw4/pulse_mw_laser_mw4_icon.webp",
-        "name": "pulse-mw laser",
-        "unlock": "Nível 15"
-      },
-      "boca": {
-        "icon": "/attachments/mw4/exp_firelite_12_mw4_icon.webp",
-        "name": "exp firelite 12",
-        "unlock": "Nível 24"
-      },
-      "carregador": {
-        "unlock": "",
-        "icon": "",
-        "name": "20 round drum"
-      },
       "cano": {
-        "unlock": "",
         "icon": "",
+        "unlock": "",
         "name": "xrk rev-1200"
       },
-      "acoplamento": {
+      "carregador": {
+        "name": "20 round drum",
         "unlock": "",
+        "icon": ""
+      },
+      "laser": {
+        "unlock": "Nível 15",
+        "icon": "/attachments/mw4/pulse_mw_laser_mw4_icon.webp",
+        "name": "pulse-mw laser"
+      },
+      "acoplamento": {
         "icon": "",
+        "unlock": "",
         "name": "mire 50 tac grip"
+      },
+      "boca": {
+        "name": "exp firelite 12",
+        "unlock": "Nível 24",
+        "icon": "/attachments/mw4/exp_firelite_12_mw4_icon.webp"
       }
     },
-    "game": "MW4",
-    "baseWeaponId": "1796940156482"
+    "code": "C02-BGVRZ-DRN71"
   },
   {
     "id": "ega2StgxM03jKeDjdsEt",
-    "absoluteMeta": true,
-    "previewVideo": "",
-    "image": "/uploads/1793413019782.png",
-    "game": "BO7",
     "ttk": "",
+    "playstyle": "Longo Alcance",
     "recoilImage": "",
-    "baseWeaponId": "1793413019888",
+    "previewVideo": "",
+    "absoluteMeta": true,
     "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
     "name": "DS20",
-    "playstyle": "Longo Alcance",
-    "code": "A05-23YA8-YX8F2-11",
     "attachments": {
+      "boca": {
+        "name": "SILENCIADOR MONOLITICO ",
+        "icon": ""
+      },
       "acoplamento": {
         "icon": "",
         "name": "EMPUNHADURA VAS CONVERGENCIA"
       },
-      "boca": {
-        "icon": "",
-        "name": "SILENCIADOR MONOLITICO "
-      },
-      "lente": {
-        "icon": "",
-        "name": "REDWELL 30-S 2X"
+      "carregador": {
+        "name": "RESERVA ESTENDIDA GRIFFON 2",
+        "icon": ""
       },
       "cano": {
         "icon": "",
         "name": "CANO ABDICADOR"
       },
-      "carregador": {
+      "lente": {
         "icon": "",
-        "name": "RESERVA ESTENDIDA GRIFFON 2"
+        "name": "REDWELL 30-S 2X"
       }
     },
-    "userRole": "MASTER"
+    "baseWeaponId": "1793413019888",
+    "image": "/uploads/1793413019782.png",
+    "userRole": "MASTER",
+    "game": "BO7",
+    "code": "A05-23YA8-YX8F2-11"
   },
   {
     "id": "gTk8pdvX8PfcSlp5JjFB",
+    "userRole": "MASTER",
+    "playstyle": "Curto Alcance",
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
+    "previewVideo": "",
+    "absoluteMeta": false,
+    "recoilImage": "",
+    "image": "/uploads/1794330054950.png",
     "attachments": {
-      "acoplamento": {
-        "unlock": "Nível 47",
-        "name": "Empunhadura Tática Mire-50",
-        "icon": "/attachments/mw4/mire_50_tac_grip_mw4_icon.webp"
-      },
-      "laser": {
-        "unlock": "Level 12",
-        "name": "Schlager Visiv-5",
-        "icon": "/attachments/mw4/schlager_visiv_5_mw4_icon.webp"
-      },
       "carregador": {
+        "name": "Carregador de 60 Projéteis",
         "unlock": "Level 9",
-        "icon": "/attachments/mw4/60_round_mag_mw4_icon.webp",
-        "name": "Carregador de 60 Projéteis"
+        "icon": "/attachments/mw4/60_round_mag_mw4_icon.webp"
       },
       "lente": {
-        "unlock": "Nível 29",
+        "icon": "/attachments/mw4/sz_prima_4_dot_mw4_icon.webp",
         "name": "SZ Prima-4 Dot",
-        "icon": "/attachments/mw4/sz_prima_4_dot_mw4_icon.webp"
+        "unlock": "Nível 29"
       },
       "coronha": {
+        "icon": "",
         "unlock": "",
-        "name": "CORONHA MUGI HUL-73.M",
-        "icon": ""
+        "name": "CORONHA MUGI HUL-73.M"
+      },
+      "laser": {
+        "icon": "/attachments/mw4/schlager_visiv_5_mw4_icon.webp",
+        "name": "Schlager Visiv-5",
+        "unlock": "Level 12"
+      },
+      "acoplamento": {
+        "icon": "/attachments/mw4/mire_50_tac_grip_mw4_icon.webp",
+        "name": "Empunhadura Tática Mire-50",
+        "unlock": "Nível 47"
       }
     },
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "game": "MW4",
-    "image": "/uploads/1794330054950.png",
-    "userRole": "MASTER",
-    "name": "X-58 NYX",
-    "playstyle": "Curto Alcance",
-    "ttk": "0,590",
-    "previewVideo": "",
-    "recoilImage": "",
-    "absoluteMeta": true,
     "code": "S08-DEF4F-YHSD1-1",
-    "baseWeaponId": "1794330055038"
+    "game": "MW4",
+    "baseWeaponId": "1794330055038",
+    "name": "X-58 NYX",
+    "ttk": "0,590"
   },
   {
     "id": "hE0FRBWQPBVIk4kNiTiW",
+    "name": "Cronen osprey",
+    "baseWeaponId": "1793986914977",
+    "ttk": "0,612",
     "game": "MW4",
-    "image": "/uploads/1793986914861.png",
+    "code": "A02-3KBRP-XM6IH-5Q11",
     "attachments": {
       "cano": {
-        "unlock": "",
         "name": "IO-556 TÁTICO 18",
+        "unlock": "",
         "icon": ""
       },
       "carregador": {
@@ -986,140 +989,138 @@
         "icon": "/attachments/mw4/60_round_drum_mw4_icon_v2.webp",
         "unlock": "Nível 10"
       },
-      "lente": {
-        "name": "Locus PX3 Inclinada",
-        "icon": "/attachments/mw4/locus_px3_canted_mw4_icon.webp",
-        "unlock": "Nível 11"
-      },
-      "boca": {
-        "name": "FSS IS300",
-        "icon": "/attachments/mw4/fss_is300_mw4_icon.webp",
-        "unlock": "Nível 31"
-      },
       "mods": {
         "name": "OTAN 5.56 de Alta Velocidade",
-        "icon": "/attachments/mw4/ammunition_mw4_icon.webp",
-        "unlock": "Nível 37"
+        "unlock": "Nível 37",
+        "icon": "/attachments/mw4/ammunition_mw4_icon.webp"
+      },
+      "boca": {
+        "unlock": "Nível 31",
+        "icon": "/attachments/mw4/fss_is300_mw4_icon.webp",
+        "name": "FSS IS300"
+      },
+      "lente": {
+        "unlock": "Nível 11",
+        "icon": "/attachments/mw4/locus_px3_canted_mw4_icon.webp",
+        "name": "Locus PX3 Inclinada"
       }
     },
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "playstyle": "Longo Alcance",
     "absoluteMeta": true,
-    "code": "A02-3KBRP-XM6IH-5Q11",
     "previewVideo": "",
-    "name": "Cronen osprey",
+    "image": "/uploads/1793986914861.png",
+    "recoilImage": "",
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
     "userRole": "MASTER",
-    "ttk": "0,612",
-    "baseWeaponId": "1793986914977",
-    "recoilImage": ""
+    "playstyle": "Longo Alcance"
   },
   {
     "id": "hMko9CHPmF6gphxlhZzm",
-    "views": 14,
-    "game": "BO7",
-    "ttk": "666 MS",
+    "votos": 2,
+    "recoilImage": "",
+    "previewVideo": "",
+    "absoluteMeta": false,
     "category": "fuzil de assalto",
+    "image": "/uploads/1793412214962.png",
+    "views": 14,
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
+    "code": "A07-9CTTP-BQ11",
+    "game": "BO7",
+    "baseWeaponId": "1783635568517",
     "playstyle": "Longo Alcance",
+    "userRole": "MASTER",
+    "name": "egrt 57",
+    "ttk": "666 MS",
     "attachments": {
-      "cano": {
+      "boca": {
         "icon": "",
-        "name": "cano bowen resistor 16.5 "
+        "name": "MONOLITHIC SUPPRESSOR"
       },
       "acoplamento": {
         "icon": "",
         "name": "VAS CONVERGENCE FOREGRIP"
       },
-      "coronha": {
+      "cano": {
         "icon": "",
-        "name": "CORONHA DE CONTROLE FRIGATE"
-      },
-      "boca": {
-        "icon": "",
-        "name": "MONOLITHIC SUPPRESSOR"
+        "name": "cano bowen resistor 16.5 "
       },
       "carregador": {
         "icon": "",
         "name": "carregador de celula de combustivel E3"
-      }
-    },
-    "userRole": "MASTER",
-    "image": "/uploads/1793412214962.png",
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "votos": 2,
-    "name": "egrt 57",
-    "absoluteMeta": false,
-    "code": "A07-9CTTP-BQ11",
-    "previewVideo": "",
-    "baseWeaponId": "1783635568517",
-    "recoilImage": ""
-  },
-  {
-    "id": "nuFJLP6oUMfStjP690J4",
-    "game": "MW4",
-    "baseWeaponId": "1796567079413",
-    "previewVideo": "",
-    "recoilImage": "",
-    "absoluteMeta": true,
-    "image": "/uploads/1796567079345.png",
-    "playstyle": "Longo Alcance",
-    "ttk": "0,608",
-    "code": "S05-3LZ4W-1YY11",
-    "userRole": "MASTER",
-    "name": "AXION",
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "attachments": {
-      "lente": {
-        "unlock": "Nível 11",
-        "icon": "/attachments/mw4/locus_px3_canted_mw4_icon.webp",
-        "name": "Locus PX3 Inclinada"
-      },
-      "carregador": {
-        "unlock": "Nível 38",
-        "icon": "/attachments/mw4/100_round_drum_mw4_icon.webp",
-        "name": "Tambor de 100 Projéteis"
       },
       "coronha": {
-        "name": "coronha ta harrow",
-        "unlock": "",
+        "name": "CORONHA DE CONTROLE FRIGATE",
         "icon": ""
-      },
-      "cano": {
-        "unlock": "Padrão",
-        "icon": "",
-        "name": "SA DMN-L 30\""
-      },
-      "boca": {
-        "unlock": "Nível 31",
-        "icon": "/attachments/mw4/fss_is300_mw4_icon.webp",
-        "name": "fss is300"
       }
     }
   },
   {
-    "id": "oi2lg7IwqzuzMIX8g6fM",
-    "image": "/uploads/1793977598426.png",
-    "code": "S06-3K9Y5-K39PZ-J111",
-    "baseWeaponId": "1793977598534",
+    "id": "nuFJLP6oUMfStjP690J4",
     "attachments": {
-      "cano": {
-        "unlock": "Level 41",
-        "name": "ZLR Carbon-900",
-        "icon": "/attachments/mw4/zlr_carbon_900_mw4_icon.webp"
+      "boca": {
+        "unlock": "Nível 31",
+        "icon": "/attachments/mw4/fss_is300_mw4_icon.webp",
+        "name": "fss is300"
       },
       "carregador": {
-        "icon": "/attachments/mw4/40_round_mag_mw4_icon.webp",
-        "name": "Carregador de 40 Projéteis",
-        "unlock": "Level 10"
+        "icon": "/attachments/mw4/100_round_drum_mw4_icon.webp",
+        "name": "Tambor de 100 Projéteis",
+        "unlock": "Nível 38"
       },
+      "coronha": {
+        "unlock": "",
+        "name": "coronha ta harrow",
+        "icon": ""
+      },
+      "lente": {
+        "name": "Locus PX3 Inclinada",
+        "unlock": "Nível 11",
+        "icon": "/attachments/mw4/locus_px3_canted_mw4_icon.webp"
+      },
+      "cano": {
+        "unlock": "Padrão",
+        "name": "SA DMN-L 30\"",
+        "icon": ""
+      }
+    },
+    "image": "/uploads/1796567079345.png",
+    "previewVideo": "",
+    "absoluteMeta": true,
+    "playstyle": "Longo Alcance",
+    "ttk": "0,608",
+    "rankTop": 1,
+    "name": "AXION",
+    "game": "MW4",
+    "code": "S05-3LZ4W-1YY11",
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
+    "userRole": "MASTER",
+    "baseWeaponId": "1796567079413",
+    "recoilImage": ""
+  },
+  {
+    "id": "oi2lg7IwqzuzMIX8g6fM",
+    "ttk": "0,492",
+    "absoluteMeta": false,
+    "previewVideo": "",
+    "attachments": {
       "cabo": {
-        "icon": "/attachments/mw4/demo_stp_1_mw4_icon.webp",
         "name": "Demo STP-1",
-        "unlock": "Level 6"
+        "unlock": "Level 6",
+        "icon": "/attachments/mw4/demo_stp_1_mw4_icon.webp"
+      },
+      "carregador": {
+        "name": "Carregador de 40 Projéteis",
+        "unlock": "Level 10",
+        "icon": "/attachments/mw4/40_round_mag_mw4_icon.webp"
+      },
+      "cano": {
+        "icon": "/attachments/mw4/zlr_carbon_900_mw4_icon.webp",
+        "name": "ZLR Carbon-900",
+        "unlock": "Level 41"
       },
       "mods": {
+        "icon": "/attachments/mw4/ammunition_mw4_icon.webp",
         "unlock": "Nível 53",
-        "name": "9 mm Parabellum Alta Velocidade",
-        "icon": "/attachments/mw4/ammunition_mw4_icon.webp"
+        "name": "9 mm Parabellum Alta Velocidade"
       },
       "coronha": {
         "name": "Coronha Demo Kilo90",
@@ -1127,226 +1128,228 @@
         "icon": "/attachments/mw4/demo_kilo90_stock_mw4_icon.webp"
       }
     },
-    "name": "ISO NIGH",
-    "userRole": "MASTER",
-    "ttk": "0,492",
-    "absoluteMeta": true,
-    "previewVideo": "",
-    "playstyle": "Curto Alcance",
     "game": "MW4",
-    "recoilImage": "",
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2"
+    "image": "/uploads/1793977598426.png",
+    "code": "S06-3K9Y5-K39PZ-J111",
+    "playstyle": "Curto Alcance",
+    "name": "ISO NIGH",
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
+    "baseWeaponId": "1793977598534",
+    "userRole": "MASTER",
+    "recoilImage": ""
   },
   {
     "id": "rzkWdZSmazhceRWq9AIS",
-    "playstyle": "Fuzil de Atirador",
-    "previewVideo": "",
-    "recoilImage": "",
-    "absoluteMeta": true,
     "image": "/uploads/1796940513456.png",
-    "game": "MW4",
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
+    "recoilImage": "",
+    "ttk": "",
+    "playstyle": "Fuzil de Atirador",
     "baseWeaponId": "1796940513536",
+    "userRole": "MASTER",
+    "name": "mosin- nagant",
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
     "attachments": {
-      "mods": {
-        "unlock": "Nível 42",
-        "icon": "/attachments/mw4/ammunition_mw4_icon.webp",
-        "name": "7.62x54 mmr de alta velocidade"
-      },
-      "laser": {
-        "unlock": "Nível 25",
-        "icon": "/attachments/mw4/schlager_visiv_5_mw4_icon.webp",
-        "name": "schlager visiv-5"
-      },
-      "coronha": {
-        "unlock": "Nível 16",
-        "icon": "/attachments/mw4/nostock_bo7_icon.webp",
-        "name": "sem coronha"
-      },
-      "cano": {
-        "icon": "/attachments/mw4/mosin_k025_barrel_mw4_icon.webp",
-        "name": "cano mosin k025",
-        "unlock": "Level 3"
-      },
       "lente": {
         "unlock": "",
         "icon": "",
         "name": "sz mn-scout 9x"
+      },
+      "mods": {
+        "icon": "/attachments/mw4/ammunition_mw4_icon.webp",
+        "unlock": "Nível 42",
+        "name": "7.62x54 mmr de alta velocidade"
+      },
+      "cano": {
+        "name": "cano mosin k025",
+        "unlock": "Level 3",
+        "icon": "/attachments/mw4/mosin_k025_barrel_mw4_icon.webp"
+      },
+      "coronha": {
+        "icon": "/attachments/mw4/nostock_bo7_icon.webp",
+        "name": "sem coronha",
+        "unlock": "Nível 16"
+      },
+      "laser": {
+        "name": "schlager visiv-5",
+        "unlock": "Nível 25",
+        "icon": "/attachments/mw4/schlager_visiv_5_mw4_icon.webp"
       }
     },
-    "userRole": "MASTER",
+    "previewVideo": "",
+    "absoluteMeta": true,
     "code": "M03-3KCEY-6ILB7-9911",
-    "name": "mosin- nagant",
-    "ttk": ""
+    "game": "MW4"
   },
   {
     "id": "tVChtJ0csRTVU29eUn3f",
     "ttk": "0,590",
-    "game": "MW4",
-    "recoilImage": "",
-    "userRole": "MASTER",
     "attachments": {
-      "carregador": {
-        "icon": "",
-        "name": "carregador de projeteis 40",
-        "unlock": ""
+      "boca": {
+        "name": "exp forage-hvy",
+        "unlock": "",
+        "icon": ""
+      },
+      "cabo": {
+        "unlock": "",
+        "name": "matuzek fire -pro",
+        "icon": ""
       },
       "laser": {
         "unlock": "Nível 2",
         "icon": "/attachments/mw4/sz_gen_6_peq_mw4_icon.webp",
         "name": "sz gen.6 peq"
       },
-      "boca": {
-        "unlock": "",
-        "name": "exp forage-hvy",
-        "icon": ""
-      },
       "cano": {
-        "unlock": "",
         "icon": "",
-        "name": "ta- ration -424"
-      },
-      "cabo": {
-        "name": "matuzek fire -pro",
-        "icon": "",
+        "name": "ta- ration -424",
         "unlock": ""
+      },
+      "carregador": {
+        "name": "carregador de projeteis 40",
+        "unlock": "",
+        "icon": ""
       }
     },
-    "name": "csg-35",
+    "baseWeaponId": "1796568268619",
+    "rankTop": 2,
+    "userRole": "MASTER",
+    "playstyle": "Curto Alcance",
     "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
     "absoluteMeta": true,
-    "code": "S01-3MC1S-6WH11",
-    "playstyle": "Curto Alcance",
     "previewVideo": "",
-    "baseWeaponId": "1796568268619",
-    "image": "/uploads/1796568268544.png"
+    "game": "MW4",
+    "code": "S01-3MC1S-6WH11",
+    "name": "csg-35",
+    "image": "/uploads/1796568268544.png",
+    "recoilImage": ""
   },
   {
     "id": "u7sOkF9ashWpUl7JcUuy",
-    "image": "/uploads/1793412208419.png",
+    "name": "MK35 ISR",
     "userRole": "MASTER",
-    "game": "BO7",
     "absoluteMeta": false,
     "previewVideo": "",
-    "baseWeaponId": "1783606781679",
-    "views": 52,
-    "recoilImage": "",
-    "category": "fuzil de assalto",
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "code": "A12-2JD6P-5HNPF-M811",
-    "name": "MK35 ISR",
     "ttk": "650 MS",
-    "votos": 4,
+    "playstyle": "Longo Alcance",
     "attachments": {
-      "acoplamento": {
-        "icon": "",
-        "name": "="
-      },
-      "boca": {
-        "icon": "",
-        "name": "MONOLITHIC SUPPRESSOR"
-      },
       "mods": {
         "icon": "",
         "name": "5.56 OTAN RM"
       },
       "cano": {
-        "icon": "",
-        "name": "cano greaves bellum 16,5"
+        "name": "cano greaves bellum 16,5",
+        "icon": ""
       },
       "carregador": {
+        "name": "tambor bowen SIren ",
+        "icon": ""
+      },
+      "boca": {
+        "name": "MONOLITHIC SUPPRESSOR",
+        "icon": ""
+      },
+      "acoplamento": {
         "icon": "",
-        "name": "tambor bowen SIren "
+        "name": "="
       },
       "coronha": {
-        "icon": "",
-        "name": "CORONHA GRAVES CASSIN"
+        "name": "CORONHA GRAVES CASSIN",
+        "icon": ""
       }
     },
-    "playstyle": "Longo Alcance"
+    "code": "A12-2JD6P-5HNPF-M811",
+    "game": "BO7",
+    "image": "/uploads/1793412208419.png",
+    "baseWeaponId": "1783606781679",
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
+    "votos": 4,
+    "category": "fuzil de assalto",
+    "recoilImage": "",
+    "views": 52
   },
   {
     "id": "ubUdch0WtKfFkyrqCV74",
-    "recoilImage": "",
     "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "game": "MW4",
-    "userRole": "MASTER",
-    "name": "ODEN",
-    "image": "/uploads/1794153450958.png",
-    "code": "B01-2TKF8-2524W-11",
+    "absoluteMeta": false,
+    "previewVideo": "",
+    "recoilImage": "",
     "attachments": {
+      "acoplamento": {
+        "icon": "/attachments/mw4/fss_fireline_grip_mw4_icon.webp",
+        "unlock": "Nível 22",
+        "name": "Empunhadura FSS Fireline"
+      },
       "carregador": {
+        "icon": "/attachments/mw4/30_round_mag_mw4_icon.webp",
         "name": "Carregador de 30 Projéteis",
-        "unlock": "Nível 10",
-        "icon": "/attachments/mw4/30_round_mag_mw4_icon.webp"
+        "unlock": "Nível 10"
+      },
+      "boca": {
+        "unlock": "Nível 4",
+        "name": "TV Multicalibre-77",
+        "icon": "/attachments/mw4/tv_multical_77_mw4_icon.webp"
+      },
+      "cano": {
+        "icon": "",
+        "unlock": "",
+        "name": "gl block-12"
       },
       "lente": {
         "icon": "/attachments/mw4/locus_px3_canted_mw4_icon.webp",
-        "name": "Locus PX3 Inclinada",
-        "unlock": "Nível 11"
-      },
-      "cano": {
-        "unlock": "",
-        "icon": "",
-        "name": "gl block-12"
-      },
-      "boca": {
-        "name": "TV Multicalibre-77",
-        "icon": "/attachments/mw4/tv_multical_77_mw4_icon.webp",
-        "unlock": "Nível 4"
-      },
-      "acoplamento": {
-        "unlock": "Nível 22",
-        "icon": "/attachments/mw4/fss_fireline_grip_mw4_icon.webp",
-        "name": "Empunhadura FSS Fireline"
+        "unlock": "Nível 11",
+        "name": "Locus PX3 Inclinada"
       }
     },
-    "playstyle": "Longo Alcance",
-    "baseWeaponId": "1794153451251",
+    "image": "/uploads/1794153450958.png",
+    "name": "ODEN",
     "ttk": "0,576",
-    "previewVideo": "",
-    "absoluteMeta": true
+    "userRole": "MASTER",
+    "playstyle": "Longo Alcance",
+    "game": "MW4",
+    "baseWeaponId": "1794153451251",
+    "code": "B01-2TKF8-2524W-11"
   },
   {
     "id": "wV1uvM7tHfGYnH3JN8VK",
     "image": "/uploads/1796566935380.png",
-    "baseWeaponId": "1796566935613",
-    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
-    "code": "B04-2TKE3-MFU83-11",
-    "previewVideo": "",
-    "absoluteMeta": true,
+    "rankTop": 3,
     "attachments": {
       "boca": {
-        "unlock": "Nível 44",
+        "icon": "/attachments/mw4/exp_undertow_gen_2_mw4_icon.webp",
         "name": "EXP Undertow Gen. 2",
-        "icon": "/attachments/mw4/exp_undertow_gen_2_mw4_icon.webp"
+        "unlock": "Nível 44"
+      },
+      "cabo": {
+        "name": "empunhadura schlager attack-7 ",
+        "unlock": "Nível 28",
+        "icon": "/attachments/mw4/schlager_attack_7_grip_mw4_icon.webp"
       },
       "lente": {
         "name": "Locus PX3 Inclinada",
-        "icon": "/attachments/mw4/locus_px3_canted_mw4_icon.webp",
-        "unlock": "Nível 11"
+        "unlock": "Nível 11",
+        "icon": "/attachments/mw4/locus_px3_canted_mw4_icon.webp"
       },
       "carregador": {
+        "name": "Carregador de Tambor de 50 Projéteis",
         "unlock": "Nível 46",
-        "icon": "/attachments/mw4/50_round_drum_mag_mw4_icon_v2.webp",
-        "name": "Carregador de Tambor de 50 Projéteis"
-      },
-      "cabo": {
-        "icon": "/attachments/mw4/schlager_attack_7_grip_mw4_icon.webp",
-        "name": "empunhadura schlager attack-7 ",
-        "unlock": "Nível 28"
+        "icon": "/attachments/mw4/50_round_drum_mag_mw4_icon_v2.webp"
       },
       "cano": {
         "icon": "",
-        "name": "EXP Raid Tac 18,5\"",
-        "unlock": "Padrão"
+        "unlock": "Padrão",
+        "name": "EXP Raid Tac 18,5\""
       }
     },
+    "uid": "JslPHq5Xe8VCjUk4jiHsh4z71ff2",
+    "baseWeaponId": "1796566935613",
+    "absoluteMeta": true,
+    "previewVideo": "",
+    "userRole": "MASTER",
+    "ttk": "0,600",
     "name": "PATRIOT XMR",
     "playstyle": "Longo Alcance",
-    "userRole": "MASTER",
-    "recoilImage": "",
     "game": "MW4",
-    "ttk": "0,600"
+    "recoilImage": "",
+    "code": "B04-2TKE3-MFU83-11"
   }
 ]
